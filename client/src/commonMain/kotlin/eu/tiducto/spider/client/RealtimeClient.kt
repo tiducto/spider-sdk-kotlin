@@ -6,6 +6,7 @@ import eu.tiducto.spider.contract.realtime.DelayDto
 import eu.tiducto.spider.contract.realtime.DelaysResponseDto
 import eu.tiducto.spider.contract.realtime.StopTimeUpdateDto
 import eu.tiducto.spider.contract.realtime.TripModificationDto
+import eu.tiducto.spider.contract.realtime.TripProgressDto
 import eu.tiducto.spider.contract.realtime.TripUpdateDto
 import eu.tiducto.spider.contract.realtime.TripUpdateVehicleDto
 import eu.tiducto.spider.contract.realtime.TripUpdatesResponseDto
@@ -205,6 +206,14 @@ private fun TripUpdateDto.toDomain(): TripUpdate = TripUpdate(
     stopTimeUpdates = stopTimeUpdates.map { it.toDomain() }.toImmutableList(),
     modifications = modifications.orEmpty().map { it.toDomain() }.toImmutableList(),
     vehicle = vehicle?.toDomain(),
+    progress = progress?.toDomain(),
+)
+
+private fun TripProgressDto.toDomain(): TripProgress = TripProgress(
+    stopSequence = stopSequence,
+    departed = departed,
+    fraction = fraction,
+    timestamp = Instant.fromEpochSeconds(timestamp),
 )
 
 private fun TripUpdateVehicleDto.toDomain(): TripVehicle = TripVehicle(

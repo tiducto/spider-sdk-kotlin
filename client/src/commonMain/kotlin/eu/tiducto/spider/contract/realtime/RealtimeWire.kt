@@ -76,6 +76,15 @@ internal data class TripUpdateDto(
     val stopTimeUpdates: List<StopTimeUpdateDto>,
     val modifications: List<TripModificationDto>? = null,
     val vehicle: TripUpdateVehicleDto? = null,
+    val progress: TripProgressDto? = null,
+)
+
+@Serializable
+internal data class TripProgressDto(
+    val stopSequence: Int,
+    val departed: Boolean,
+    val fraction: Double? = null,
+    val timestamp: Long,
 )
 
 @Serializable
