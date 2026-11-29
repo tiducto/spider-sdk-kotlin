@@ -15,6 +15,7 @@ import eu.tiducto.spider.contract.realtime.ReplacementStopDto
 import eu.tiducto.spider.contract.realtime.StopSelectorDto
 import eu.tiducto.spider.contract.realtime.StopTimeUpdateDto
 import eu.tiducto.spider.contract.realtime.TripModificationDto
+import eu.tiducto.spider.contract.realtime.TripProgressDto
 import eu.tiducto.spider.contract.realtime.TripUpdateDto
 import eu.tiducto.spider.contract.realtime.TripUpdateVehicleDto
 import eu.tiducto.spider.contract.realtime.TripUpdatesResponseDto
@@ -90,6 +91,7 @@ class OpenApiPinTest {
             "TripUpdatesResponse" to TripUpdatesResponseDto.serializer().descriptor,
             "TripUpdate" to TripUpdateDto.serializer().descriptor,
             "TripUpdateVehicle" to TripUpdateVehicleDto.serializer().descriptor,
+            "TripProgress" to TripProgressDto.serializer().descriptor,
             "TripModification" to TripModificationDto.serializer().descriptor,
             "StopSelector" to StopSelectorDto.serializer().descriptor,
             "ReplacementStop" to ReplacementStopDto.serializer().descriptor,

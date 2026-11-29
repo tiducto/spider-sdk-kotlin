@@ -254,6 +254,9 @@ data class TripDelays(
  *
  * [vehicle] is the vehicle the update names as running the run (GTFS-RT `TripUpdate.vehicle`), with its features;
  * null when the update names none, as it names one only once the vehicle is actually on the run.
+ *
+ * [progress] is where the run's vehicle is along the trip, as Spider measures it from the vehicle's positions on the
+ * trip's path; null while Spider doesn't track the run.
  */
 data class TripUpdate(
     val tripId: String,
@@ -264,6 +267,23 @@ data class TripUpdate(
     val stopTimeUpdates: ImmutableList<StopTimeUpdate>,
     val modifications: ImmutableList<TripModification>,
     val vehicle: TripVehicle? = null,
+    val progress: TripProgress? = null,
+)
+
+/**
+ * A trip run's progress along its stops, measured by Spider from its vehicle's positions. [stopSequence] is the GTFS
+ * `stop_sequence` of the stop the vehicle is at or last left (the routing trip's `stopPosition`); [departed] is false
+ * while the vehicle is at that stop and true once it has left it for the next. The stops before it have been left, and
+ * so has that stop when [departed]: their stop-time updates carry the times measured there, or `NO_DATA` when none
+ * was, never a prediction. [fraction] is how far the vehicle is from that stop to the next along the trip's path, 0
+ * to 1, and 0 while not [departed]; null when the path doesn't place both stops. [timestamp] is when the vehicle
+ * position it is measured from was taken.
+ */
+data class TripProgress(
+    val stopSequence: Int,
+    val departed: Boolean,
+    val fraction: Double?,
+    val timestamp: Instant,
 )
 
 /**

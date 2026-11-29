@@ -6,6 +6,7 @@ import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.int
@@ -463,6 +464,37 @@ class StopsRealtimeHttpTest {
         assertEquals(TripVehicle(null, "2210", null, null, null, null), updates.updateFor("1:T2")?.vehicle)
         assertEquals(WheelchairBoarding.NOT_POSSIBLE, updates.updateFor("1:T3")?.vehicle?.wheelchairAccessible)
         assertEquals(null, updates.updateFor("1:T4")?.vehicle)
+    }
+
+    @Test
+    fun `tripUpdates maps the progress of a run, a fraction left out as null, and none as null`() = runBlocking<Unit> {
+        gateway.replies = mapOf(
+            "/realtime/v1/trip-updates" to json(
+                """
+                {"serviceDate":"2026-09-28",
+                 "tripUpdates":[
+                   {"tripId":"1:T1","stopTimeUpdates":[],
+                    "progress":{"stopSequence":5,"departed":true,"fraction":0.4,"timestamp":1790056790,"futureField":1}},
+                   {"tripId":"1:T2","stopTimeUpdates":[],"progress":{"stopSequence":1,"departed":false,"timestamp":1790056800}},
+                   {"tripId":"1:T3","stopTimeUpdates":[]}],
+                 "missing":[]}
+                """.trimIndent(),
+            ),
+        )
+
+        val updates = assertIs<SpiderResult.Success<TripUpdates>>(
+            realtime.tripUpdates("2026-09-28", listOf("1:T1", "1:T2", "1:T3")),
+        ).data
+
+        assertEquals(
+            TripProgress(5, departed = true, fraction = 0.4, timestamp = Instant.fromEpochSeconds(1790056790)),
+            updates.updateFor("1:T1")?.progress,
+        )
+        assertEquals(
+            TripProgress(1, departed = false, fraction = null, timestamp = Instant.fromEpochSeconds(1790056800)),
+            updates.updateFor("1:T2")?.progress,
+        )
+        assertEquals(null, updates.updateFor("1:T3")?.progress)
     }
 
     @Test
