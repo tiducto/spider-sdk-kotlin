@@ -214,6 +214,8 @@ private fun TripProgressDto.toDomain(): TripProgress = TripProgress(
     departed = departed,
     fraction = fraction,
     timestamp = Instant.fromEpochSeconds(timestamp),
+    type = TripProgressType.fromWire(type),
+    lastMeasured = lastMeasured?.let { TripMeasurement(it.stopSequence, Instant.fromEpochSeconds(it.timestamp)) },
 )
 
 private fun TripUpdateVehicleDto.toDomain(): TripVehicle = TripVehicle(

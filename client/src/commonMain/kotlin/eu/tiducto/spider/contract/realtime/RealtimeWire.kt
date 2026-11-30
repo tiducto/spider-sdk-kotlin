@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
  * Members the contract requires are non-null; every other member is nullable, because GTFS-RT producers
  * populate different subsets and an absent member is normal. The enum-ish strings ([VehicleDto.currentStatus],
  * [DelayDto.scheduleRelationship], [TripUpdateDto.scheduleRelationship], [AlertDto.cause]/[effect][AlertDto.severityLevel],
- * [VehicleDto.occupancyStatus], [VehicleDto.wheelchairAccessible], [TripUpdateVehicleDto.wheelchairAccessible]) are deliberately kept as raw `String` — they are passed through unchanged
+ * [VehicleDto.occupancyStatus], [VehicleDto.wheelchairAccessible], [TripUpdateVehicleDto.wheelchairAccessible], [TripProgressDto.type]) are deliberately kept as raw `String` — they are passed through unchanged
  * so a producer's newer values still surface. Timestamps are epoch **seconds** (`Long`), mapped to
  * `Instant` in `:client`.
  *
@@ -84,6 +84,14 @@ internal data class TripProgressDto(
     val stopSequence: Int,
     val departed: Boolean,
     val fraction: Double? = null,
+    val timestamp: Long,
+    val type: String,
+    val lastMeasured: TripMeasurementDto? = null,
+)
+
+@Serializable
+internal data class TripMeasurementDto(
+    val stopSequence: Int,
     val timestamp: Long,
 )
 

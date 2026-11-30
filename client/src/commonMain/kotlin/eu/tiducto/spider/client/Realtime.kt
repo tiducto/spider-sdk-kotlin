@@ -255,8 +255,9 @@ data class TripDelays(
  * [vehicle] is the vehicle the update names as running the run (GTFS-RT `TripUpdate.vehicle`), with its features;
  * null when the update names none, as it names one only once the vehicle is actually on the run.
  *
- * [progress] is where the run's vehicle is along the trip, as Spider measures it from the vehicle's positions on the
- * trip's path; null while Spider doesn't track the run.
+ * [progress] is where the run's vehicle is along the trip, measured from its positions or estimated on the run's
+ * forecast times between them; null while the run is quiet, before its vehicle reaches its first stop, and for a
+ * canceled run.
  */
 data class TripUpdate(
     val tripId: String,
@@ -271,18 +272,54 @@ data class TripUpdate(
 )
 
 /**
- * A trip run's progress along its stops, measured by Spider from its vehicle's positions. [stopSequence] is the GTFS
- * `stop_sequence` of the stop the vehicle is at or last left (the routing trip's `stopPosition`); [departed] is false
- * while the vehicle is at that stop and true once it has left it for the next. The stops before it have been left, and
- * so has that stop when [departed]: their stop-time updates carry the times measured there, or `NO_DATA` when none
- * was, never a prediction. [fraction] is how far the vehicle is from that stop to the next along the trip's path, 0
- * to 1, and 0 while not [departed]; null when the path doesn't place both stops. [timestamp] is when the vehicle
- * position it is measured from was taken.
+ * Where a trip run's vehicle is along its stops at [timestamp]. [type] says how Spider places it:
+ * [TripProgressType.MEASURED] is its latest measurement from the vehicle's positions on the trip's path,
+ * [TripProgressType.ESTIMATED] places the vehicle at [timestamp] on the run's forecast times, so it keeps moving between
+ * positions. An estimate starts from [lastMeasured], never goes back behind it and never passes the trip's last stop.
+ *
+ * [stopSequence] is the GTFS `stop_sequence` of the stop the vehicle is at or last left (the routing trip's
+ * `stopPosition`); [departed] is false while the vehicle is at that stop and true once it has left it for the next.
+ * [fraction] is how far the vehicle is from that stop to the next, 0 to 1, and 0 while not [departed]: measured, by
+ * distance along the trip's path; estimated, by the share of the hop's forecast time elapsed. Null when the path
+ * doesn't place both stops of the measured hop. [timestamp] is the measured position's time, or the time of the
+ * estimate.
+ *
+ * [lastMeasured] is Spider's latest measurement of the run, however old (the same stop and time when measured); null
+ * when Spider has never measured the run, which is then estimated from its producer's trip update alone. The stops
+ * before `lastMeasured.stopSequence` have been left, and so has that stop when the vehicle had departed it: their
+ * stop-time updates carry the times measured there, or `NO_DATA` when none was, never a prediction.
  */
 data class TripProgress(
     val stopSequence: Int,
     val departed: Boolean,
     val fraction: Double?,
+    val timestamp: Instant,
+    val type: TripProgressType,
+    val lastMeasured: TripMeasurement?,
+)
+
+/**
+ * How a [TripProgress] places the vehicle: [MEASURED] from its positions, [ESTIMATED] on the run's forecast times.
+ * [UNKNOWN] is a value this SDK version doesn't recognise.
+ */
+enum class TripProgressType {
+    MEASURED,
+    ESTIMATED,
+    UNKNOWN,
+    ;
+
+    companion object {
+        fun fromWire(raw: String): TripProgressType = when (raw) {
+            "measured" -> MEASURED
+            "estimated" -> ESTIMATED
+            else -> UNKNOWN
+        }
+    }
+}
+
+/** A vehicle position Spider measured on its run's path: the [stopSequence] it was at or had last left, at [timestamp]. */
+data class TripMeasurement(
+    val stopSequence: Int,
     val timestamp: Instant,
 )
 

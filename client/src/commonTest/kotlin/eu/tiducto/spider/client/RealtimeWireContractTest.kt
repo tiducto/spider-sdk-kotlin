@@ -14,7 +14,7 @@ import kotlinx.serialization.json.Json
 /**
  * Guards the Realtime (GTFS-RT) wire format — every response shape: absent optional fields decode, extra fields are tolerated, and the enum-ish strings
  * pass through verbatim (a producer's newer value must survive, never throw or get rewritten). Also pins
- * the domain OccupancyStatus tolerance, the one realtime enum the SDK maps rather than passes through.
+ * the tolerance of the realtime enums the SDK maps rather than passes through (OccupancyStatus, TripProgressType).
  *
  * Json config mirrors RealtimeClient's (`ignoreUnknownKeys = true`). Native-safe test names.
  */
@@ -114,6 +114,13 @@ class RealtimeWireContractTest {
         assertNull(vehicleWheelchairFromWire("UNKNOWN"))
         assertNull(vehicleWheelchairFromWire(null))
         assertEquals(WheelchairBoarding.UNKNOWN, vehicleWheelchairFromWire("SOMETHING_NEW"))
+    }
+
+    @Test
+    fun `trip progress type maps known values and an unknown one to UNKNOWN`() {
+        assertEquals(TripProgressType.MEASURED, TripProgressType.fromWire("measured"))
+        assertEquals(TripProgressType.ESTIMATED, TripProgressType.fromWire("estimated"))
+        assertEquals(TripProgressType.UNKNOWN, TripProgressType.fromWire("predicted"))
     }
 
     @Test

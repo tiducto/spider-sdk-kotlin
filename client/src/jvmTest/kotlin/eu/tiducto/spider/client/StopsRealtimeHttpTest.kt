@@ -467,34 +467,54 @@ class StopsRealtimeHttpTest {
     }
 
     @Test
-    fun `tripUpdates maps the progress of a run, a fraction left out as null, and none as null`() = runBlocking<Unit> {
+    fun `tripUpdates maps measured and estimated progress, a never-measured run, a fraction left out, and none`() = runBlocking<Unit> {
         gateway.replies = mapOf(
             "/realtime/v1/trip-updates" to json(
                 """
                 {"serviceDate":"2026-09-28",
                  "tripUpdates":[
                    {"tripId":"1:T1","stopTimeUpdates":[],
-                    "progress":{"stopSequence":5,"departed":true,"fraction":0.4,"timestamp":1790056790,"futureField":1}},
-                   {"tripId":"1:T2","stopTimeUpdates":[],"progress":{"stopSequence":1,"departed":false,"timestamp":1790056800}},
-                   {"tripId":"1:T3","stopTimeUpdates":[]}],
+                    "progress":{"type":"measured","stopSequence":5,"departed":true,"fraction":0.4,"timestamp":1790056790,
+                     "lastMeasured":{"stopSequence":5,"timestamp":1790056790},"futureField":1}},
+                   {"tripId":"1:T2","stopTimeUpdates":[],
+                    "progress":{"type":"estimated","stopSequence":7,"departed":true,"fraction":0.25,"timestamp":1790056850,
+                     "lastMeasured":{"stopSequence":6,"timestamp":1790056700}}},
+                   {"tripId":"1:T3","stopTimeUpdates":[],
+                    "progress":{"type":"estimated","stopSequence":1,"departed":false,"timestamp":1790056800,"lastMeasured":null}},
+                   {"tripId":"1:T4","stopTimeUpdates":[]}],
                  "missing":[]}
                 """.trimIndent(),
             ),
         )
 
         val updates = assertIs<SpiderResult.Success<TripUpdates>>(
-            realtime.tripUpdates("2026-09-28", listOf("1:T1", "1:T2", "1:T3")),
+            realtime.tripUpdates("2026-09-28", listOf("1:T1", "1:T2", "1:T3", "1:T4")),
         ).data
 
         assertEquals(
-            TripProgress(5, departed = true, fraction = 0.4, timestamp = Instant.fromEpochSeconds(1790056790)),
+            TripProgress(
+                5, departed = true, fraction = 0.4, timestamp = Instant.fromEpochSeconds(1790056790),
+                type = TripProgressType.MEASURED,
+                lastMeasured = TripMeasurement(5, Instant.fromEpochSeconds(1790056790)),
+            ),
             updates.updateFor("1:T1")?.progress,
         )
         assertEquals(
-            TripProgress(1, departed = false, fraction = null, timestamp = Instant.fromEpochSeconds(1790056800)),
+            TripProgress(
+                7, departed = true, fraction = 0.25, timestamp = Instant.fromEpochSeconds(1790056850),
+                type = TripProgressType.ESTIMATED,
+                lastMeasured = TripMeasurement(6, Instant.fromEpochSeconds(1790056700)),
+            ),
             updates.updateFor("1:T2")?.progress,
         )
-        assertEquals(null, updates.updateFor("1:T3")?.progress)
+        assertEquals(
+            TripProgress(
+                1, departed = false, fraction = null, timestamp = Instant.fromEpochSeconds(1790056800),
+                type = TripProgressType.ESTIMATED, lastMeasured = null,
+            ),
+            updates.updateFor("1:T3")?.progress,
+        )
+        assertEquals(null, updates.updateFor("1:T4")?.progress)
     }
 
     @Test
