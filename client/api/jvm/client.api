@@ -1425,6 +1425,19 @@ public final class eu/tiducto/spider/client/TripDetails {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class eu/tiducto/spider/client/TripMeasurement {
+	public fun <init> (ILkotlin/time/Instant;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lkotlin/time/Instant;
+	public final fun copy (ILkotlin/time/Instant;)Leu/tiducto/spider/client/TripMeasurement;
+	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripMeasurement;ILkotlin/time/Instant;ILjava/lang/Object;)Leu/tiducto/spider/client/TripMeasurement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStopSequence ()I
+	public final fun getTimestamp ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class eu/tiducto/spider/client/TripModification {
 	public fun <init> (Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Leu/tiducto/spider/client/StopSelector;Leu/tiducto/spider/client/StopSelector;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/String;Lkotlin/time/Instant;Lkotlinx/collections/immutable/ImmutableList;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -1453,20 +1466,38 @@ public final class eu/tiducto/spider/client/TripModification {
 }
 
 public final class eu/tiducto/spider/client/TripProgress {
-	public fun <init> (IZLjava/lang/Double;Lkotlin/time/Instant;)V
+	public fun <init> (IZLjava/lang/Double;Lkotlin/time/Instant;Leu/tiducto/spider/client/TripProgressType;Leu/tiducto/spider/client/TripMeasurement;)V
 	public final fun component1 ()I
 	public final fun component2 ()Z
 	public final fun component3 ()Ljava/lang/Double;
 	public final fun component4 ()Lkotlin/time/Instant;
-	public final fun copy (IZLjava/lang/Double;Lkotlin/time/Instant;)Leu/tiducto/spider/client/TripProgress;
-	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripProgress;IZLjava/lang/Double;Lkotlin/time/Instant;ILjava/lang/Object;)Leu/tiducto/spider/client/TripProgress;
+	public final fun component5 ()Leu/tiducto/spider/client/TripProgressType;
+	public final fun component6 ()Leu/tiducto/spider/client/TripMeasurement;
+	public final fun copy (IZLjava/lang/Double;Lkotlin/time/Instant;Leu/tiducto/spider/client/TripProgressType;Leu/tiducto/spider/client/TripMeasurement;)Leu/tiducto/spider/client/TripProgress;
+	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripProgress;IZLjava/lang/Double;Lkotlin/time/Instant;Leu/tiducto/spider/client/TripProgressType;Leu/tiducto/spider/client/TripMeasurement;ILjava/lang/Object;)Leu/tiducto/spider/client/TripProgress;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDeparted ()Z
 	public final fun getFraction ()Ljava/lang/Double;
+	public final fun getLastMeasured ()Leu/tiducto/spider/client/TripMeasurement;
 	public final fun getStopSequence ()I
 	public final fun getTimestamp ()Lkotlin/time/Instant;
+	public final fun getType ()Leu/tiducto/spider/client/TripProgressType;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tiducto/spider/client/TripProgressType : java/lang/Enum {
+	public static final field Companion Leu/tiducto/spider/client/TripProgressType$Companion;
+	public static final field ESTIMATED Leu/tiducto/spider/client/TripProgressType;
+	public static final field MEASURED Leu/tiducto/spider/client/TripProgressType;
+	public static final field UNKNOWN Leu/tiducto/spider/client/TripProgressType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tiducto/spider/client/TripProgressType;
+	public static fun values ()[Leu/tiducto/spider/client/TripProgressType;
+}
+
+public final class eu/tiducto/spider/client/TripProgressType$Companion {
+	public final fun fromWire (Ljava/lang/String;)Leu/tiducto/spider/client/TripProgressType;
 }
 
 public final class eu/tiducto/spider/client/TripStop {

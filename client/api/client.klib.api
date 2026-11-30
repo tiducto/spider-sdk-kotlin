@@ -225,6 +225,22 @@ final enum class eu.tiducto.spider.client/TransitMode : kotlin/Enum<eu.tiducto.s
     }
 }
 
+final enum class eu.tiducto.spider.client/TripProgressType : kotlin/Enum<eu.tiducto.spider.client/TripProgressType> { // eu.tiducto.spider.client/TripProgressType|null[0]
+    enum entry ESTIMATED // eu.tiducto.spider.client/TripProgressType.ESTIMATED|null[0]
+    enum entry MEASURED // eu.tiducto.spider.client/TripProgressType.MEASURED|null[0]
+    enum entry UNKNOWN // eu.tiducto.spider.client/TripProgressType.UNKNOWN|null[0]
+
+    final val entries // eu.tiducto.spider.client/TripProgressType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tiducto.spider.client/TripProgressType> // eu.tiducto.spider.client/TripProgressType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tiducto.spider.client/TripProgressType // eu.tiducto.spider.client/TripProgressType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tiducto.spider.client/TripProgressType> // eu.tiducto.spider.client/TripProgressType.values|values#static(){}[0]
+
+    final object Companion { // eu.tiducto.spider.client/TripProgressType.Companion|null[0]
+        final fun fromWire(kotlin/String): eu.tiducto.spider.client/TripProgressType // eu.tiducto.spider.client/TripProgressType.Companion.fromWire|fromWire(kotlin.String){}[0]
+    }
+}
+
 final enum class eu.tiducto.spider.client/WheelchairBoarding : kotlin/Enum<eu.tiducto.spider.client/WheelchairBoarding> { // eu.tiducto.spider.client/WheelchairBoarding|null[0]
     enum entry NOT_POSSIBLE // eu.tiducto.spider.client/WheelchairBoarding.NOT_POSSIBLE|null[0]
     enum entry POSSIBLE // eu.tiducto.spider.client/WheelchairBoarding.POSSIBLE|null[0]
@@ -1705,6 +1721,22 @@ final class eu.tiducto.spider.client/TripDetails { // eu.tiducto.spider.client/T
     final fun toString(): kotlin/String // eu.tiducto.spider.client/TripDetails.toString|toString(){}[0]
 }
 
+final class eu.tiducto.spider.client/TripMeasurement { // eu.tiducto.spider.client/TripMeasurement|null[0]
+    constructor <init>(kotlin/Int, kotlin.time/Instant) // eu.tiducto.spider.client/TripMeasurement.<init>|<init>(kotlin.Int;kotlin.time.Instant){}[0]
+
+    final val stopSequence // eu.tiducto.spider.client/TripMeasurement.stopSequence|{}stopSequence[0]
+        final fun <get-stopSequence>(): kotlin/Int // eu.tiducto.spider.client/TripMeasurement.stopSequence.<get-stopSequence>|<get-stopSequence>(){}[0]
+    final val timestamp // eu.tiducto.spider.client/TripMeasurement.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin.time/Instant // eu.tiducto.spider.client/TripMeasurement.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+
+    final fun component1(): kotlin/Int // eu.tiducto.spider.client/TripMeasurement.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Instant // eu.tiducto.spider.client/TripMeasurement.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin.time/Instant = ...): eu.tiducto.spider.client/TripMeasurement // eu.tiducto.spider.client/TripMeasurement.copy|copy(kotlin.Int;kotlin.time.Instant){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tiducto.spider.client/TripMeasurement.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tiducto.spider.client/TripMeasurement.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tiducto.spider.client/TripMeasurement.toString|toString(){}[0]
+}
+
 final class eu.tiducto.spider.client/TripModification { // eu.tiducto.spider.client/TripModification|null[0]
     constructor <init>(kotlin/String, kotlinx.collections.immutable/ImmutableList<kotlin/String>, eu.tiducto.spider.client/StopSelector?, eu.tiducto.spider.client/StopSelector?, kotlinx.collections.immutable/ImmutableList<eu.tiducto.spider.client/ReplacementStop>, kotlin/Int, kotlin/String?, kotlin.time/Instant?, kotlinx.collections.immutable/ImmutableList<eu.tiducto.spider.client/LatLon>) // eu.tiducto.spider.client/TripModification.<init>|<init>(kotlin.String;kotlinx.collections.immutable.ImmutableList<kotlin.String>;eu.tiducto.spider.client.StopSelector?;eu.tiducto.spider.client.StopSelector?;kotlinx.collections.immutable.ImmutableList<eu.tiducto.spider.client.ReplacementStop>;kotlin.Int;kotlin.String?;kotlin.time.Instant?;kotlinx.collections.immutable.ImmutableList<eu.tiducto.spider.client.LatLon>){}[0]
 
@@ -1743,22 +1775,28 @@ final class eu.tiducto.spider.client/TripModification { // eu.tiducto.spider.cli
 }
 
 final class eu.tiducto.spider.client/TripProgress { // eu.tiducto.spider.client/TripProgress|null[0]
-    constructor <init>(kotlin/Int, kotlin/Boolean, kotlin/Double?, kotlin.time/Instant) // eu.tiducto.spider.client/TripProgress.<init>|<init>(kotlin.Int;kotlin.Boolean;kotlin.Double?;kotlin.time.Instant){}[0]
+    constructor <init>(kotlin/Int, kotlin/Boolean, kotlin/Double?, kotlin.time/Instant, eu.tiducto.spider.client/TripProgressType, eu.tiducto.spider.client/TripMeasurement?) // eu.tiducto.spider.client/TripProgress.<init>|<init>(kotlin.Int;kotlin.Boolean;kotlin.Double?;kotlin.time.Instant;eu.tiducto.spider.client.TripProgressType;eu.tiducto.spider.client.TripMeasurement?){}[0]
 
     final val departed // eu.tiducto.spider.client/TripProgress.departed|{}departed[0]
         final fun <get-departed>(): kotlin/Boolean // eu.tiducto.spider.client/TripProgress.departed.<get-departed>|<get-departed>(){}[0]
     final val fraction // eu.tiducto.spider.client/TripProgress.fraction|{}fraction[0]
         final fun <get-fraction>(): kotlin/Double? // eu.tiducto.spider.client/TripProgress.fraction.<get-fraction>|<get-fraction>(){}[0]
+    final val lastMeasured // eu.tiducto.spider.client/TripProgress.lastMeasured|{}lastMeasured[0]
+        final fun <get-lastMeasured>(): eu.tiducto.spider.client/TripMeasurement? // eu.tiducto.spider.client/TripProgress.lastMeasured.<get-lastMeasured>|<get-lastMeasured>(){}[0]
     final val stopSequence // eu.tiducto.spider.client/TripProgress.stopSequence|{}stopSequence[0]
         final fun <get-stopSequence>(): kotlin/Int // eu.tiducto.spider.client/TripProgress.stopSequence.<get-stopSequence>|<get-stopSequence>(){}[0]
     final val timestamp // eu.tiducto.spider.client/TripProgress.timestamp|{}timestamp[0]
         final fun <get-timestamp>(): kotlin.time/Instant // eu.tiducto.spider.client/TripProgress.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val type // eu.tiducto.spider.client/TripProgress.type|{}type[0]
+        final fun <get-type>(): eu.tiducto.spider.client/TripProgressType // eu.tiducto.spider.client/TripProgress.type.<get-type>|<get-type>(){}[0]
 
     final fun component1(): kotlin/Int // eu.tiducto.spider.client/TripProgress.component1|component1(){}[0]
     final fun component2(): kotlin/Boolean // eu.tiducto.spider.client/TripProgress.component2|component2(){}[0]
     final fun component3(): kotlin/Double? // eu.tiducto.spider.client/TripProgress.component3|component3(){}[0]
     final fun component4(): kotlin.time/Instant // eu.tiducto.spider.client/TripProgress.component4|component4(){}[0]
-    final fun copy(kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Double? = ..., kotlin.time/Instant = ...): eu.tiducto.spider.client/TripProgress // eu.tiducto.spider.client/TripProgress.copy|copy(kotlin.Int;kotlin.Boolean;kotlin.Double?;kotlin.time.Instant){}[0]
+    final fun component5(): eu.tiducto.spider.client/TripProgressType // eu.tiducto.spider.client/TripProgress.component5|component5(){}[0]
+    final fun component6(): eu.tiducto.spider.client/TripMeasurement? // eu.tiducto.spider.client/TripProgress.component6|component6(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Double? = ..., kotlin.time/Instant = ..., eu.tiducto.spider.client/TripProgressType = ..., eu.tiducto.spider.client/TripMeasurement? = ...): eu.tiducto.spider.client/TripProgress // eu.tiducto.spider.client/TripProgress.copy|copy(kotlin.Int;kotlin.Boolean;kotlin.Double?;kotlin.time.Instant;eu.tiducto.spider.client.TripProgressType;eu.tiducto.spider.client.TripMeasurement?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.tiducto.spider.client/TripProgress.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.tiducto.spider.client/TripProgress.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.tiducto.spider.client/TripProgress.toString|toString(){}[0]

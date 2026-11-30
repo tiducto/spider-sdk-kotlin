@@ -6,6 +6,29 @@ the `major.minor` mirror the contract version and the trailing number is the SDK
 
 ## [Unreleased]
 
+## [1.14.0] - Unreleased
+
+Targets Spider API contract 1.14.
+
+### Added
+
+- `TripProgress.type: TripProgressType`: `MEASURED` is Spider's latest measurement from the vehicle's positions,
+  `ESTIMATED` places the vehicle at `timestamp` on the run's forecast times, so it keeps moving between positions and
+  for a run Spider hasn't measured. An estimate starts from `lastMeasured`, never goes back behind it and never passes
+  the trip's last stop. `UNKNOWN` is a value this SDK version doesn't recognise. `timestamp` is the measured
+  position's time or the time of the estimate; an estimated `fraction` is the share of the hop's forecast time
+  elapsed.
+- `TripProgress.lastMeasured: TripMeasurement?`: Spider's latest measurement of the run (`stopSequence`, `timestamp`),
+  however old; null when Spider has never measured the run. The stops before it carry the times measured there, or
+  `NO_DATA`, never a prediction.
+
+### Changed
+
+- `TripUpdate.progress` is now also present between and without measured positions, as an estimate; it is null
+  while the run is quiet, before its vehicle reaches its first stop, and for a canceled run.
+- `TripProgress` gains the two required constructor parameters `type` and `lastMeasured` (last, no defaults), so
+  code constructing it, such as test fakes, must pass them.
+
 ## [1.13.0] - Unreleased
 
 Targets Spider API contract 1.13.
