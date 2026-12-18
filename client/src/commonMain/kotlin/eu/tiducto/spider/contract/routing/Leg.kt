@@ -14,6 +14,8 @@ internal data class Leg(
     val typicalArrivalDelay: Int?,
     /** Seconds of departure delay at the requested `reliability`: that level's percentile of how early the trip has departed the boarding stop on the service date's day type, from the environment's realtime history, as an offset from the scheduled departure. Never above 0. Null when `reliability` is omitted, when the trip has live realtime, a canceled trip included, or when there is no history, and on a walk leg. */
     val typicalDepartureDelay: Int?,
+    /** Seconds of arrival delay at this leg's start at the requested `reliability`: that level's percentile of how late the trip has arrived at the boarding stop, `from`, on the service date's day type, from the environment's realtime history. The same history as `typicalArrivalDelay`, taken at the boarding stop instead of the alighting stop, and equal to `trip`'s `typicalArrivalDelay` for that stop at that level. It moves none of the leg's times. Never below 0. At each level, no trip arrives at a stop, delay applied, before an earlier trip of the same pattern does. Null when `reliability` is omitted, when the trip has live realtime, a canceled trip included, or when there is no history, and on a walk leg. */
+    val typicalStartArrivalDelay: Int?,
     /** The realtime state of the leg's trip; `SCHEDULED` on a walk leg. */
     val realtimeState: RealtimeState,
     /** True when the leg's times include realtime. */
