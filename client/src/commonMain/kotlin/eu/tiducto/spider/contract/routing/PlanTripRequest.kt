@@ -26,6 +26,6 @@ internal data class PlanTripRequest(
     val before: String? = null,
     /** `pageInfo.endCursor` of a page, to fetch the page after it. Never with `before`. A `startCursor` here is a 400 `after is invalid`. */
     val after: String? = null,
-    /** Delay-aware planning level: each leg's arrival is planned with its `typicalArrivalDelay` at this level. Boarding keeps the scheduled departure, and a trip with live realtime uses its realtime times. Omitted or null plans on the timetable alone. */
+    /** Delay-aware planning level: a trip is boarded only when the rider makes its departure at this level (`start.level`), each leg arrives at its arrival at this level (`end.level`), and a transfer holds only when the feeder's level arrival plus the walk makes the connection's level departure. `scheduledTime` and `estimated` stay the schedule and realtime. Omitted or null plans on the timetable alone. */
     val reliability: Reliability? = null
 )
