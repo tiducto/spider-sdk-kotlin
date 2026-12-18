@@ -205,7 +205,10 @@ internal class RoutingClient(
                 stopGtfsId = st.stop.gtfsId,
                 platformCode = st.stop.platformCode,
                 wheelchairAccessible = wheelchairFromWire(st.trip.wheelchairAccessible.value),
-                typicalDelay = st.typicalDelay?.seconds,
+                typicalArrivalDelay = st.typicalArrivalDelay?.seconds,
+                typicalDepartureDelay = st.typicalDepartureDelay?.seconds,
+                levelArrival = st.levelArrival?.let { Instant.fromEpochSeconds(st.serviceDay + it) },
+                levelDeparture = st.levelDeparture?.let { Instant.fromEpochSeconds(st.serviceDay + it) },
                 stopPosition = st.stopPosition,
                 pickupType = pickupDropoffFromWire(st.pickupType),
                 dropoffType = pickupDropoffFromWire(st.dropoffType),
@@ -251,7 +254,10 @@ internal class RoutingClient(
                 wheelchairBoarding = wheelchairFromWire(s.wheelchairBoarding.value),
                 platformCode = s.platformCode,
                 zoneId = s.zoneId,
-                typicalDelay = st.typicalDelay?.seconds,
+                typicalArrivalDelay = st.typicalArrivalDelay?.seconds,
+                typicalDepartureDelay = st.typicalDepartureDelay?.seconds,
+                levelArrival = st.levelArrival?.let(::at),
+                levelDeparture = st.levelDeparture?.let(::at),
                 stopPosition = st.stopPosition,
                 geometryIndex = st.geometryIndex,
                 pickupType = st.pickupType?.let(::pickupDropoffFromWire),
@@ -297,8 +303,9 @@ internal class RoutingClient(
             parameter("startTime", run)
         }.estimatedDelays ?: return null
 
-        fun at(level: WireReliability): Duration =
-            entries.singleOrNull { it.reliability == level }?.delay?.seconds
+        fun at(level: WireReliability): LevelDelays =
+            entries.singleOrNull { it.reliability == level }
+                ?.let { LevelDelays(arrivalDelay = it.arrivalDelay.seconds, departureDelay = it.departureDelay?.seconds) }
                 ?: throw SerializationException("routing $ESTIMATED_DELAYS has no single ${level.value} entry")
         return EstimatedDelays(
             standard = at(WireReliability.STANDARD),
@@ -432,6 +439,10 @@ private fun WireLeg.toDomainLeg(): Leg = Leg(
     endEstimated = end.estimated?.time,
     startDelay = start.estimated?.delay?.let(::durationFromWire),
     endDelay = end.estimated?.delay?.let(::durationFromWire),
+    startLevel = start.level?.time,
+    endLevel = end.level?.time,
+    startLevelDelay = start.level?.delay?.let(::durationFromWire),
+    endLevelDelay = end.level?.delay?.let(::durationFromWire),
     isRealtime = realTime,
     realtimeState = realtimeStateFromWire(realtimeState.value),
     serviceDate = serviceDate,
@@ -457,6 +468,7 @@ private fun WireLeg.toDomainLeg(): Leg = Leg(
     fromZoneId = from.stop?.zoneId,
     toZoneId = to.stop?.zoneId,
     typicalArrivalDelay = typicalArrivalDelay?.seconds,
+    typicalDepartureDelay = typicalDepartureDelay?.seconds,
     interlineWithPreviousLeg = interlineWithPreviousLeg,
     fromStopPosition = from.stopPosition,
     toStopPosition = to.stopPosition,
