@@ -6,6 +6,17 @@ the `major.minor` mirror the contract version and the trailing number is the SDK
 
 ## [Unreleased]
 
+## [1.16.0] - Unreleased
+
+Targets Spider API contract 1.16. Additive only.
+
+### Added
+
+- `Leg.typicalStartArrivalDelay: Duration?`: the level's percentile of how late the trip arrives at the boarding
+  stop, from the same realtime history as `typicalArrivalDelay`, and equal to `trip`'s `typicalArrivalDelay` for
+  that stop at that level. It moves none of the leg's times; never negative. Null without `reliability`, for a trip
+  with live realtime, without history, and on a walk.
+
 ## [1.15.0] - Unreleased
 
 Targets Spider API contract 1.15. Breaking, released as a minor under the contract's `reliability-arrival-departure`

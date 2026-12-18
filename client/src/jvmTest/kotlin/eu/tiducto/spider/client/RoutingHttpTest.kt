@@ -356,6 +356,38 @@ class RoutingHttpTest {
     }
 
     @Test
+    fun `plan and planStream legs carry the typical arrival delay at their start`() = runBlocking<Unit> {
+        fun leg(mode: String, delay: String) =
+            """{"mode":"$mode","start":{"scheduledTime":"t1"},"end":{"scheduledTime":"t2"},"from":{"name":"A"},"to":{"name":"B"},
+               "realtimeState":"SCHEDULED","realTime":false,"distance":1000.0,"duration":600,"pickupType":"SCHEDULED",
+               "dropoffType":"SCHEDULED","interlineWithPreviousLeg":false,"legGeometry":{"points":""},
+               "typicalArrivalDelay":120,"typicalStartArrivalDelay":$delay}"""
+        val itinerary = """{"start":"t1","end":"t2","numberOfTransfers":1,"duration":1200,"waitingTime":0,
+            "legs":[${leg("TRAM", "75")},${leg("BUS", "null")},${leg("WALK", "null")}]}"""
+        gateway.replies = mapOf(
+            "/routing/v1/plan" to json(
+                """{"itineraries":[$itinerary],"pageInfo":{"hasNextPage":false,"hasPreviousPage":false},"routingErrors":[],
+                   "searchDateTime":"2026-10-07T08:00:00+02:00"}""",
+            ),
+            "/routing/v1/plan-stream" to events(
+                "event: chunk\ndata: {\"frontier\":600,\"found\":1,\"finalized\":1,\"results\":[" +
+                    itinerary.replace("\n", " ").replace(Regex("\\s+"), " ") + "]}\n\n" + pageInfoEvent + doneEvent,
+            ),
+        )
+        val (a, b) = Location.Stop("1:A") to Location.Stop("1:B")
+
+        val planned = assertIs<SpiderResult.Success<Route>>(routing.plan(a, b)).data.edges.single().itinerary.legs
+        val streamed = assertIs<PlanStreamEvent.Result>(
+            routing.planStream(a, b, targetResults = 5, maxWindow = 2.hours).toList().first(),
+        ).itineraries.single().legs
+
+        for (legs in listOf(planned, streamed)) {
+            assertEquals(listOf(75.seconds, null, null), legs.map { it.typicalStartArrivalDelay })
+            assertEquals(List(3) { 2.minutes }, legs.map { it.typicalArrivalDelay })
+        }
+    }
+
+    @Test
     fun `stopDepartures carries the stop with its parent station and a station's without one`() = runBlocking<Unit> {
         val row =
             """{"serviceDay":1790546400,"serviceDate":"2026-09-28","scheduledDeparture":81000,"realtimeDeparture":81000,
