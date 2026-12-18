@@ -36,10 +36,12 @@ class RoutingStreamTest {
                   "legs": [
                     {
                       "mode": "BUS",
-                      "start": { "scheduledTime": "2026-07-15T08:00:00Z", "estimated": { "time": "2026-07-15T08:01:00Z", "delay": "PT60S" } },
-                      "end":   { "scheduledTime": "2026-07-15T08:30:00Z", "estimated": { "time": "2026-07-15T08:32:00Z", "delay": "PT120S" } },
+                      "start": { "scheduledTime": "2026-07-15T08:00:00Z", "estimated": { "time": "2026-07-15T08:01:00Z", "delay": "PT60S" },
+                                 "level": { "time": "2026-07-15T08:00:30Z", "delay": "PT30S" } },
+                      "end":   { "scheduledTime": "2026-07-15T08:30:00Z", "estimated": { "time": "2026-07-15T08:32:00Z", "delay": "PT120S" },
+                                 "level": { "time": "2026-07-15T08:34:00Z", "delay": "PT4M" } },
                       "realtimeState": "UPDATED", "realTime": true, "serviceDate": "2026-07-15",
-                      "typicalArrivalDelay": 90, "pickupType": "SCHEDULED", "dropoffType": "COORDINATE_WITH_DRIVER", "interlineWithPreviousLeg": true,
+                      "typicalArrivalDelay": 90, "typicalDepartureDelay": -45, "pickupType": "SCHEDULED", "dropoffType": "COORDINATE_WITH_DRIVER", "interlineWithPreviousLeg": true,
                       "distance": 5400.0, "duration": 1800, "legGeometry": { "points": "" },
                       "from": { "name": "Origin", "stop": { "gtfsId": "1:A", "platformCode": "3", "zoneId": "100",
                                                             "wheelchairBoarding": "NO_INFORMATION" } },
@@ -71,6 +73,9 @@ class RoutingStreamTest {
         assertEquals(RealtimeState.UPDATED, leg.realtimeState)
         assertEquals("2026-07-15", leg.serviceDate)
         assertEquals(90.seconds, leg.typicalArrivalDelay)
+        assertEquals((-45).seconds, leg.typicalDepartureDelay)
+        assertEquals("2026-07-15T08:00:30Z" to 30.seconds, leg.startLevel to leg.startLevelDelay)
+        assertEquals("2026-07-15T08:34:00Z" to 4.minutes, leg.endLevel to leg.endLevelDelay)
         assertEquals(true, leg.interlineWithPreviousLeg)
         assertEquals(PickupDropoffType.SCHEDULED, leg.pickupType)
         assertEquals(PickupDropoffType.COORDINATE_WITH_DRIVER, leg.dropoffType)
@@ -162,9 +167,9 @@ class RoutingStreamTest {
         )
     }
 
-    // Without a reliability (or history) the router sends a null typicalArrivalDelay.
+    // Without a reliability (or history) the router sends null typical delays and no level times.
     @Test
-    fun `null or absent typical arrival delay maps to null`() {
+    fun `null or absent typical delays and level times map to null`() {
         val data = """
             {
               "frontier": 600, "found": 1, "finalized": 1,
@@ -194,6 +199,8 @@ class RoutingStreamTest {
         """.trimIndent()
         val legs = assertIs<PlanStreamEvent.Result>(parsePlanStreamRecord("chunk", data, json)).itineraries.single().legs
         assertEquals(listOf(null, null), legs.map { it.typicalArrivalDelay })
+        assertEquals(listOf(null, null), legs.map { it.typicalDepartureDelay })
+        assertEquals(List(2) { listOf(null, null, null, null) }, legs.map { listOf(it.startLevel, it.endLevel, it.startLevelDelay, it.endLevelDelay) })
         assertEquals(listOf(false, false), legs.map { it.interlineWithPreviousLeg })
     }
 

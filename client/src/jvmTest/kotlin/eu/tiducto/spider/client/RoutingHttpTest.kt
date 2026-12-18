@@ -12,6 +12,7 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -834,7 +835,8 @@ class RoutingHttpTest {
                 """
                 {"stop":{"gtfsId":"1:S","name":"Zvonařka","wheelchairBoarding":null,"stoptimesWithoutPatterns":[
                   {"serviceDay":$serviceDay,"serviceDate":"2026-09-28","scheduledDeparture":81000,"realtimeDeparture":81060,"realtime":true,
-                   "realtimeState":"UPDATED","headsign":"Zvonařka","typicalDelay":120,"stopPosition":7,
+                   "realtimeState":"UPDATED","headsign":"Zvonařka","typicalArrivalDelay":120,"typicalDepartureDelay":-30,
+                   "levelArrival":81120,"levelDeparture":81000,"stopPosition":7,
                    "pickupType":"SCHEDULED","dropoffType":"COORDINATE_WITH_DRIVER",
                    "stop":{"gtfsId":"1:S1","platformCode":"B"},
                    "trip":{"gtfsId":"1:T44","wheelchairAccessible":"POSSIBLE","bikesAllowed":"ALLOWED",
@@ -866,8 +868,11 @@ class RoutingHttpTest {
         assertEquals(full.scheduledTime + 1.minutes, full.realtimeTime)
         assertEquals(bare.scheduledTime, bare.realtimeTime)
         assertEquals(null, bare.wheelchairAccessible)
-        assertEquals(2.minutes, full.typicalDelay)
-        assertEquals(null, bare.typicalDelay)
+        assertEquals(2.minutes, full.typicalArrivalDelay)
+        assertEquals((-30).seconds, full.typicalDepartureDelay)
+        assertEquals(Instant.fromEpochSeconds(serviceDay + 81120), full.levelArrival)
+        assertEquals(full.scheduledTime, full.levelDeparture)
+        assertEquals(listOf(null, null, null, null), listOf(bare.typicalArrivalDelay, bare.typicalDepartureDelay, bare.levelArrival, bare.levelDeparture))
         assertEquals(7, full.stopPosition)
         assertEquals(null, bare.stopPosition)
         assertEquals(PickupDropoffType.SCHEDULED to PickupDropoffType.COORDINATE_WITH_DRIVER, full.pickupType to full.dropoffType)
@@ -907,7 +912,8 @@ class RoutingHttpTest {
                 {"trip":{"gtfsId":"1:N89","wheelchairAccessible":"NO_INFORMATION","bikesAllowed":"SOMETHING_NEW",
                   "route":{"gtfsId":"1:LN89","shortName":"N89","mode":"BUS","color":"00AA00","textColor":"000000"},"stoptimesForDate":[
                   {"serviceDay":1790546400,"scheduledArrival":88800,"scheduledDeparture":88800,"realtimeArrival":88800,
-                   "realtimeDeparture":88800,"realtime":false,"realtimeState":"SCHEDULED","typicalDelay":45,
+                   "realtimeDeparture":88800,"realtime":false,"realtimeState":"SCHEDULED","typicalArrivalDelay":45,
+                   "typicalDepartureDelay":-20,"levelArrival":88845,"levelDeparture":88780,
                    "stopPosition":3,"geometryIndex":2,"pickupType":"COORDINATE_WITH_DRIVER","dropoffType":"SCHEDULED",
                    "stop":{"gtfsId":"1:U1","name":"Líšeň","lat":49.21,"lon":16.68,"wheelchairBoarding":"POSSIBLE","platformCode":"2","zoneId":"101",
                      "parentStation":{"gtfsId":"1:U","name":"Líšeň"}}},
@@ -935,8 +941,11 @@ class RoutingHttpTest {
         assertEquals("101", first.zoneId)
         assertEquals(null, second.platformCode)
         assertEquals(null, second.zoneId)
-        assertEquals(45.seconds, first.typicalDelay)
-        assertEquals(null, second.typicalDelay)
+        assertEquals(45.seconds, first.typicalArrivalDelay)
+        assertEquals((-20).seconds, first.typicalDepartureDelay)
+        assertEquals(first.scheduledArrival + 45.seconds, first.levelArrival)
+        assertEquals(first.scheduledDeparture - 20.seconds, first.levelDeparture)
+        assertEquals(listOf(null, null, null, null), listOf(second.typicalArrivalDelay, second.typicalDepartureDelay, second.levelArrival, second.levelDeparture))
         assertEquals(3 to 5, first.stopPosition to second.stopPosition)
         assertEquals(LatLon(43.252, -126.453), trip.geometry[first.geometryIndex!!])
         assertEquals(null, second.geometryIndex)
@@ -990,15 +999,23 @@ class RoutingHttpTest {
         gateway.replies = mapOf(
             "/routing/v1/estimated-delays" to json(
                 """
-                {"estimatedDelays":[{"reliability":"VERY_SAFE","delay":300},{"reliability":"STANDARD","delay":0},
-                  {"reliability":"SAFE","delay":90}]}
+                {"estimatedDelays":[{"reliability":"VERY_SAFE","arrivalDelay":300,"departureDelay":-60},
+                  {"reliability":"STANDARD","arrivalDelay":0,"departureDelay":null},
+                  {"reliability":"SAFE","arrivalDelay":90,"departureDelay":0}]}
                 """.trimIndent(),
             ),
         )
 
         val delays = assertIs<SpiderResult.Success<EstimatedDelays?>>(routing.estimatedDelays("1:T 7", "2026-09-28", 3)).data
 
-        assertEquals(EstimatedDelays(standard = Duration.ZERO, safe = 90.seconds, verySafe = 5.minutes), delays)
+        assertEquals(
+            EstimatedDelays(
+                standard = LevelDelays(arrivalDelay = Duration.ZERO, departureDelay = null),
+                safe = LevelDelays(arrivalDelay = 90.seconds, departureDelay = Duration.ZERO),
+                verySafe = LevelDelays(arrivalDelay = 5.minutes, departureDelay = (-1).minutes),
+            ),
+            delays,
+        )
         val request = gateway.seen.single()
         assertEquals("GET", request.method)
         assertEquals("tripId=1%3AT+7&serviceDate=2026-09-28&stopPosition=3", request.query)

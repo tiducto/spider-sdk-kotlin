@@ -224,8 +224,9 @@ class SpiderRouting(
     /**
      * The departures board for a stop or station. [numberOfDepartures] (default 30) is capped by the
      * environment. [timeRange] (default 24 hours) is how far ahead of [startTime] (null = now) to look: above
-     * zero and at most 24 hours, else [SpiderError.BadRequest] without a request. [reliability] is the level
-     * [Departure.typicalDelay] is given at; null leaves it null. The times don't depend on it.
+     * zero and at most 24 hours, else [SpiderError.BadRequest] without a request. [reliability] is the level the
+     * typical delays and level times of each [Departure] are given at; null leaves them null. The other times don't
+     * depend on it.
      *
      * [excludedModes] leaves out every departure whose [Departure.mode] is in it. The API drops them before it
      * counts [numberOfDepartures], so the board still holds up to [numberOfDepartures] departures of the other
@@ -269,8 +270,8 @@ class SpiderRouting(
     /**
      * One trip run: [tripId] on the GTFS [serviceDate], formatted "YYYY-MM-DD" (take it from
      * [Departure.serviceDate] or [Leg.serviceDate]). A malformed date returns [SpiderError.BadRequest] without a
-     * request. [reliability] is the level [TripStop.typicalDelay] is given at; null leaves it null. The times
-     * don't depend on it.
+     * request. [reliability] is the level the typical delays and level times of each [TripStop] are given at;
+     * null leaves them null. The other times don't depend on it.
      *
      * [startTime] picks the run of a frequency-based trip (`frequencies.txt`) by its start time, the time it leaves
      * the trip's first stop: a GTFS time `H:MM:SS` or `HH:MM:SS`, hours up to 99, the same value as
@@ -295,9 +296,10 @@ class SpiderRouting(
      * returns [SpiderError.BadRequest] without a request.
      *
      * The values are history only, so live realtime never changes them: they are present for a live trip whose
-     * [TripStop.typicalDelay] is null. For a trip without live realtime they equal [trip]'s
-     * [TripStop.typicalDelay] at that level wherever that is not null. A level with no shift is zero. The result
-     * is null when the trip id resolves to no trip, the stop position is not on the trip, or there is no history.
+     * [TripStop.typicalArrivalDelay] is null. For a trip without live realtime they equal [trip]'s
+     * [TripStop.typicalArrivalDelay] and [TripStop.typicalDepartureDelay] at that level wherever those are not
+     * null. A level with no shift is zero. The result is null when the trip id resolves to no trip, the stop
+     * position is not on the trip, or there is no history.
      *
      * [startTime] picks the run of a frequency-based trip as in [trip]; null or empty sends nothing and answers the
      * first run. A value of another form returns [SpiderError.BadRequest] without a request, and one no run starts
@@ -435,10 +437,11 @@ data class RoutePreferences(
 
 /**
  * A delay level from the environment's realtime history of a trip at a stop on the service date's day type: the
- * p50, p70 or p90 of its recorded delay. Trip planning ([SpiderRouting.plan]) allows for it at each leg's arrival;
- * boarding keeps the scheduled departure, and a trip with live realtime uses its realtime times.
- * [SpiderRouting.departures] and [SpiderRouting.trip] give their `typicalDelay` at it. Leaving it null means the
- * timetable alone, on every operation.
+ * p50, p70 or p90 of how late it arrives and of how early it departs. Arrivals at a level use the late side and
+ * departures the early side; a live trip's level times are predicted from the stops its vehicle has passed. Trip
+ * planning ([SpiderRouting.plan]) boards only trips whose level departure the rider makes and allows for the level
+ * at each leg's arrival. [SpiderRouting.departures] and [SpiderRouting.trip] give their typical delays and level
+ * times at it. Leaving it null means the timetable alone, on every operation.
  */
 enum class Reliability {
     /** The typical (median) delay. */
@@ -494,8 +497,15 @@ data class Itinerary(
  *
  * [realtimeState] is the realtime state of the leg's trip; [RealtimeState.SCHEDULED] on a walk.
  *
- * [typicalArrivalDelay] is the delay planning applied to this leg's arrival at the request's [Reliability]; null
- * without one, or when the trip has no history. [interlineWithPreviousLeg] is true when the rider stays on the
+ * [typicalArrivalDelay] is the delay planning applied to this leg's arrival at the request's [Reliability], and
+ * [typicalDepartureDelay] the departure's, never positive (an earlier departure); both null without one, for a
+ * trip with live realtime, or when the trip has no history.
+ *
+ * [startLevel] and [endLevel] are the leg's times at the request's [Reliability], [startLevelDelay] and
+ * [endLevelDelay] their difference from the schedule: on the start, the time to be at the stop by; on the end, the
+ * arrival. Null without a [Reliability], on a walk, and for a live trip without a level prediction at that stop.
+ *
+ * [interlineWithPreviousLeg] is true when the rider stays on the
  * same vehicle from the previous leg as it carries on as another trip, often under another line number; that
  * change isn't counted in [Itinerary.numberOfTransfers].
  *
@@ -522,6 +532,10 @@ data class Leg(
     val endEstimated: String? = null,
     val startDelay: Duration? = null,
     val endDelay: Duration? = null,
+    val startLevel: String? = null,
+    val endLevel: String? = null,
+    val startLevelDelay: Duration? = null,
+    val endLevelDelay: Duration? = null,
     val isRealtime: Boolean = false,
     val realtimeState: RealtimeState,
     val serviceDate: String? = null,
@@ -550,6 +564,7 @@ data class Leg(
     val fromZoneId: String? = null,
     val toZoneId: String? = null,
     val typicalArrivalDelay: Duration? = null,
+    val typicalDepartureDelay: Duration? = null,
     val interlineWithPreviousLeg: Boolean = false,
     val fromStopPosition: Int? = null,
     val toStopPosition: Int? = null,
@@ -614,9 +629,15 @@ data class StopDepartures(
  * platform). [routeColor] and [routeTextColor] are raw GTFS hex without `#` (e.g. `FF0000`), as the feed
  * gives them. The display fields are null when the feed doesn't provide them.
  *
- * [typicalDelay] is this trip's delay at this stop at the requested [Reliability], from the environment's realtime
- * history; null when no reliability is passed, the trip has live realtime, or there is no history. [stopPosition]
- * is the departure's position in its trip, as the trip's [TripStop.stopPosition].
+ * [typicalArrivalDelay] and [typicalDepartureDelay] are this trip's arrival and departure delays at this stop at the
+ * requested [Reliability], from the environment's realtime history; the departure delay is never positive (an
+ * earlier departure). Null when no reliability is passed, the trip has live realtime, or there is no history.
+ *
+ * [levelArrival] and [levelDeparture] are the trip's predicted arrival and departure here at the requested
+ * [Reliability]: from history, or for a live trip from the stops its vehicle has passed. Null when no reliability is
+ * passed, the trip is canceled, or a live trip has passed the stop or has no level prediction.
+ *
+ * [stopPosition] is the departure's position in its trip, as the trip's [TripStop.stopPosition].
  *
  * [pickupType] is how a rider boards here, never [PickupDropoffType.NONE]: the board leaves out departures nobody
  * can board. [dropoffType] is how a rider alights here. [PickupDropoffType.COORDINATE_WITH_DRIVER] is a stop on
@@ -642,7 +663,10 @@ data class Departure(
     val stopGtfsId: String,
     val platformCode: String? = null,
     val wheelchairAccessible: WheelchairBoarding? = null,
-    val typicalDelay: Duration? = null,
+    val typicalArrivalDelay: Duration? = null,
+    val typicalDepartureDelay: Duration? = null,
+    val levelArrival: Instant? = null,
+    val levelDeparture: Instant? = null,
     val stopPosition: Int? = null,
     val pickupType: PickupDropoffType = PickupDropoffType.SCHEDULED,
     val dropoffType: PickupDropoffType = PickupDropoffType.SCHEDULED,
@@ -676,18 +700,33 @@ data class TripDetails(
 
 /**
  * [SpiderRouting.estimatedDelays]: the delay history at one stop of a trip run at each [Reliability] level
- * ([Reliability.STANDARD], [Reliability.SAFE], [Reliability.VERY_SAFE]); never negative.
+ * ([Reliability.STANDARD], [Reliability.SAFE], [Reliability.VERY_SAFE]).
  */
 data class EstimatedDelays(
-    val standard: Duration,
-    val safe: Duration,
-    val verySafe: Duration,
+    val standard: LevelDelays,
+    val safe: LevelDelays,
+    val verySafe: LevelDelays,
 )
 
 /**
- * One stop of a [TripDetails]. [typicalDelay] is the trip's delay at this stop at the requested [Reliability],
- * from the environment's realtime history; null when no reliability is passed, the trip has live realtime, or
- * there is no history.
+ * The delays at one [Reliability] level: [arrivalDelay] is how late the trip arrives, never negative;
+ * [departureDelay] is how early it departs, as an offset from the scheduled departure, never positive, and null
+ * when the history has no early side at the stop.
+ */
+data class LevelDelays(
+    val arrivalDelay: Duration,
+    val departureDelay: Duration?,
+)
+
+/**
+ * One stop of a [TripDetails]. [typicalArrivalDelay] and [typicalDepartureDelay] are the trip's arrival and
+ * departure delays at this stop at the requested [Reliability], from the environment's realtime history; the
+ * departure delay is never positive (an earlier departure). Null when no reliability is passed, the trip has live
+ * realtime, or there is no history.
+ *
+ * [levelArrival] and [levelDeparture] are the trip's predicted arrival and departure here at the requested
+ * [Reliability]: from history, or for a live trip from the stops its vehicle has passed. Null when no reliability is
+ * passed, the trip is canceled, or a live trip has passed the stop or has no level prediction.
  *
  * [stopPosition] is the stop's position in the trip: increasing along it, not necessarily from 0 or consecutive.
  * A [Leg.fromStopPosition], [Leg.toStopPosition] or [Departure.stopPosition] equal to it names this stop, also on a
@@ -714,7 +753,10 @@ data class TripStop(
     val wheelchairBoarding: WheelchairBoarding? = null,
     val platformCode: String? = null,
     val zoneId: String? = null,
-    val typicalDelay: Duration? = null,
+    val typicalArrivalDelay: Duration? = null,
+    val typicalDepartureDelay: Duration? = null,
+    val levelArrival: Instant? = null,
+    val levelDeparture: Instant? = null,
     val stopPosition: Int? = null,
     val geometryIndex: Int? = null,
     val pickupType: PickupDropoffType? = null,
