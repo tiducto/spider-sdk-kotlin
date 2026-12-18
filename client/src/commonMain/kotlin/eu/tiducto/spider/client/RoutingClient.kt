@@ -469,6 +469,7 @@ private fun WireLeg.toDomainLeg(): Leg = Leg(
     toZoneId = to.stop?.zoneId,
     typicalArrivalDelay = typicalArrivalDelay?.seconds,
     typicalDepartureDelay = typicalDepartureDelay?.seconds,
+    typicalStartArrivalDelay = typicalStartArrivalDelay?.seconds,
     interlineWithPreviousLeg = interlineWithPreviousLeg,
     fromStopPosition = from.stopPosition,
     toStopPosition = to.stopPosition,

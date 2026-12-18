@@ -501,6 +501,12 @@ data class Itinerary(
  * [typicalDepartureDelay] the departure's, never positive (an earlier departure); both null without one, for a
  * trip with live realtime, or when the trip has no history.
  *
+ * [typicalStartArrivalDelay] is the trip's arrival delay at the boarding (`from`) stop at the request's
+ * [Reliability]: the same history as [typicalArrivalDelay], taken at the boarding stop, and equal to
+ * [SpiderRouting.trip]'s [TripStop.typicalArrivalDelay] for that stop at that level. It moves none of the leg's
+ * times; never negative. Null without a [Reliability], for a trip with live realtime (a canceled one included),
+ * when the trip has no history, and on a walk.
+ *
  * [startLevel] and [endLevel] are the leg's times at the request's [Reliability], [startLevelDelay] and
  * [endLevelDelay] their difference from the schedule: on the start, the time to be at the stop by; on the end, the
  * arrival. Null without a [Reliability], on a walk, and for a live trip without a level prediction at that stop.
@@ -565,6 +571,7 @@ data class Leg(
     val toZoneId: String? = null,
     val typicalArrivalDelay: Duration? = null,
     val typicalDepartureDelay: Duration? = null,
+    val typicalStartArrivalDelay: Duration? = null,
     val interlineWithPreviousLeg: Boolean = false,
     val fromStopPosition: Int? = null,
     val toStopPosition: Int? = null,
