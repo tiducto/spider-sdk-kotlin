@@ -326,6 +326,43 @@ class StopsRealtimeHttpTest {
     }
 
     @Test
+    fun `stop-time updates map their level delays by reliability, partial, missing or absent`() = runBlocking<Unit> {
+        gateway.replies = mapOf(
+            "/realtime/v1/delays" to json(
+                """
+                {"serviceDate":"2026-09-28",
+                 "delays":[{"tripId":"1:T1","stopTimeUpdates":[
+                   {"stopId":"1:S1","arrivalDelay":60,"departureDelay":60,"levelDelays":[
+                     {"reliability":"STANDARD","arrivalDelay":60,"departureDelay":60},
+                     {"reliability":"SAFE","arrivalDelay":120,"departureDelay":30},
+                     {"reliability":"VERY_SAFE","arrivalDelay":180,"departureDelay":0}]},
+                   {"stopId":"1:S2","levelDelays":[
+                     {"reliability":"STANDARD","arrivalDelay":60},
+                     {"reliability":"VERY_SAFE","departureDelay":-30},
+                     {"reliability":"EXTREMELY_SAFE","arrivalDelay":999}]},
+                   {"stopId":"1:S3","levelDelays":[]},
+                   {"stopId":"1:S4"}]}],
+                 "missing":[]}
+                """.trimIndent(),
+            ),
+        )
+
+        val updates = assertIs<SpiderResult.Success<TripDelays>>(realtime.delays("2026-09-28", listOf("1:T1")))
+            .data.delays.single().stopTimeUpdates
+
+        assertEquals(
+            StopLevelDelays(StopLevelDelay(60, 60), StopLevelDelay(120, 30), StopLevelDelay(180, 0)),
+            updates[0].levelDelays,
+        )
+        assertEquals(
+            StopLevelDelays(StopLevelDelay(60, null), StopLevelDelay(null, null), StopLevelDelay(null, -30)),
+            updates[1].levelDelays,
+        )
+        assertEquals(null, updates[2].levelDelays)
+        assertEquals(null, updates[3].levelDelays)
+    }
+
+    @Test
     fun `vehicles and vehicleForTrip send the run's service date and map the vehicle's`() = runBlocking<Unit> {
         val vehicle = """{"tripId":"1:T1","serviceDate":"2026-09-27","latitude":49.2,"longitude":16.6}"""
         gateway.replies = mapOf(

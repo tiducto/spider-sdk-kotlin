@@ -1590,6 +1590,41 @@ final class eu.tiducto.spider.client/StopFilters { // eu.tiducto.spider.client/S
     final fun toSet(): kotlin.collections/Set<eu.tiducto.spider.client/Filter> // eu.tiducto.spider.client/StopFilters.toSet|toSet(){}[0]
 }
 
+final class eu.tiducto.spider.client/StopLevelDelay { // eu.tiducto.spider.client/StopLevelDelay|null[0]
+    constructor <init>(kotlin/Int?, kotlin/Int?) // eu.tiducto.spider.client/StopLevelDelay.<init>|<init>(kotlin.Int?;kotlin.Int?){}[0]
+
+    final val arrivalDelay // eu.tiducto.spider.client/StopLevelDelay.arrivalDelay|{}arrivalDelay[0]
+        final fun <get-arrivalDelay>(): kotlin/Int? // eu.tiducto.spider.client/StopLevelDelay.arrivalDelay.<get-arrivalDelay>|<get-arrivalDelay>(){}[0]
+    final val departureDelay // eu.tiducto.spider.client/StopLevelDelay.departureDelay|{}departureDelay[0]
+        final fun <get-departureDelay>(): kotlin/Int? // eu.tiducto.spider.client/StopLevelDelay.departureDelay.<get-departureDelay>|<get-departureDelay>(){}[0]
+
+    final fun component1(): kotlin/Int? // eu.tiducto.spider.client/StopLevelDelay.component1|component1(){}[0]
+    final fun component2(): kotlin/Int? // eu.tiducto.spider.client/StopLevelDelay.component2|component2(){}[0]
+    final fun copy(kotlin/Int? = ..., kotlin/Int? = ...): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelay.copy|copy(kotlin.Int?;kotlin.Int?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tiducto.spider.client/StopLevelDelay.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tiducto.spider.client/StopLevelDelay.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tiducto.spider.client/StopLevelDelay.toString|toString(){}[0]
+}
+
+final class eu.tiducto.spider.client/StopLevelDelays { // eu.tiducto.spider.client/StopLevelDelays|null[0]
+    constructor <init>(eu.tiducto.spider.client/StopLevelDelay, eu.tiducto.spider.client/StopLevelDelay, eu.tiducto.spider.client/StopLevelDelay) // eu.tiducto.spider.client/StopLevelDelays.<init>|<init>(eu.tiducto.spider.client.StopLevelDelay;eu.tiducto.spider.client.StopLevelDelay;eu.tiducto.spider.client.StopLevelDelay){}[0]
+
+    final val safe // eu.tiducto.spider.client/StopLevelDelays.safe|{}safe[0]
+        final fun <get-safe>(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.safe.<get-safe>|<get-safe>(){}[0]
+    final val standard // eu.tiducto.spider.client/StopLevelDelays.standard|{}standard[0]
+        final fun <get-standard>(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.standard.<get-standard>|<get-standard>(){}[0]
+    final val verySafe // eu.tiducto.spider.client/StopLevelDelays.verySafe|{}verySafe[0]
+        final fun <get-verySafe>(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.verySafe.<get-verySafe>|<get-verySafe>(){}[0]
+
+    final fun component1(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.component1|component1(){}[0]
+    final fun component2(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.component2|component2(){}[0]
+    final fun component3(): eu.tiducto.spider.client/StopLevelDelay // eu.tiducto.spider.client/StopLevelDelays.component3|component3(){}[0]
+    final fun copy(eu.tiducto.spider.client/StopLevelDelay = ..., eu.tiducto.spider.client/StopLevelDelay = ..., eu.tiducto.spider.client/StopLevelDelay = ...): eu.tiducto.spider.client/StopLevelDelays // eu.tiducto.spider.client/StopLevelDelays.copy|copy(eu.tiducto.spider.client.StopLevelDelay;eu.tiducto.spider.client.StopLevelDelay;eu.tiducto.spider.client.StopLevelDelay){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tiducto.spider.client/StopLevelDelays.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tiducto.spider.client/StopLevelDelays.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tiducto.spider.client/StopLevelDelays.toString|toString(){}[0]
+}
+
 final class eu.tiducto.spider.client/StopRequest { // eu.tiducto.spider.client/StopRequest|null[0]
     constructor <init>() // eu.tiducto.spider.client/StopRequest.<init>|<init>(){}[0]
 
@@ -1633,12 +1668,14 @@ final class eu.tiducto.spider.client/StopSelector { // eu.tiducto.spider.client/
 }
 
 final class eu.tiducto.spider.client/StopTimeUpdate { // eu.tiducto.spider.client/StopTimeUpdate|null[0]
-    constructor <init>(kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Int?, kotlin/String?) // eu.tiducto.spider.client/StopTimeUpdate.<init>|<init>(kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.Int?;kotlin.String?){}[0]
+    constructor <init>(kotlin/String?, kotlin/Int?, kotlin/Int?, kotlin/Int?, kotlin/String?, eu.tiducto.spider.client/StopLevelDelays? = ...) // eu.tiducto.spider.client/StopTimeUpdate.<init>|<init>(kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.Int?;kotlin.String?;eu.tiducto.spider.client.StopLevelDelays?){}[0]
 
     final val arrivalDelay // eu.tiducto.spider.client/StopTimeUpdate.arrivalDelay|{}arrivalDelay[0]
         final fun <get-arrivalDelay>(): kotlin/Int? // eu.tiducto.spider.client/StopTimeUpdate.arrivalDelay.<get-arrivalDelay>|<get-arrivalDelay>(){}[0]
     final val departureDelay // eu.tiducto.spider.client/StopTimeUpdate.departureDelay|{}departureDelay[0]
         final fun <get-departureDelay>(): kotlin/Int? // eu.tiducto.spider.client/StopTimeUpdate.departureDelay.<get-departureDelay>|<get-departureDelay>(){}[0]
+    final val levelDelays // eu.tiducto.spider.client/StopTimeUpdate.levelDelays|{}levelDelays[0]
+        final fun <get-levelDelays>(): eu.tiducto.spider.client/StopLevelDelays? // eu.tiducto.spider.client/StopTimeUpdate.levelDelays.<get-levelDelays>|<get-levelDelays>(){}[0]
     final val scheduleRelationship // eu.tiducto.spider.client/StopTimeUpdate.scheduleRelationship|{}scheduleRelationship[0]
         final fun <get-scheduleRelationship>(): kotlin/String? // eu.tiducto.spider.client/StopTimeUpdate.scheduleRelationship.<get-scheduleRelationship>|<get-scheduleRelationship>(){}[0]
     final val stopId // eu.tiducto.spider.client/StopTimeUpdate.stopId|{}stopId[0]
@@ -1651,7 +1688,8 @@ final class eu.tiducto.spider.client/StopTimeUpdate { // eu.tiducto.spider.clien
     final fun component3(): kotlin/Int? // eu.tiducto.spider.client/StopTimeUpdate.component3|component3(){}[0]
     final fun component4(): kotlin/Int? // eu.tiducto.spider.client/StopTimeUpdate.component4|component4(){}[0]
     final fun component5(): kotlin/String? // eu.tiducto.spider.client/StopTimeUpdate.component5|component5(){}[0]
-    final fun copy(kotlin/String? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ...): eu.tiducto.spider.client/StopTimeUpdate // eu.tiducto.spider.client/StopTimeUpdate.copy|copy(kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.Int?;kotlin.String?){}[0]
+    final fun component6(): eu.tiducto.spider.client/StopLevelDelays? // eu.tiducto.spider.client/StopTimeUpdate.component6|component6(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ..., eu.tiducto.spider.client/StopLevelDelays? = ...): eu.tiducto.spider.client/StopTimeUpdate // eu.tiducto.spider.client/StopTimeUpdate.copy|copy(kotlin.String?;kotlin.Int?;kotlin.Int?;kotlin.Int?;kotlin.String?;eu.tiducto.spider.client.StopLevelDelays?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.tiducto.spider.client/StopTimeUpdate.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.tiducto.spider.client/StopTimeUpdate.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.tiducto.spider.client/StopTimeUpdate.toString|toString(){}[0]

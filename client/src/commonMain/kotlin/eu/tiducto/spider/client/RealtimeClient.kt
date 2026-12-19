@@ -4,6 +4,7 @@ import eu.tiducto.spider.contract.realtime.AlertDto
 import eu.tiducto.spider.contract.realtime.AlertsResponseDto
 import eu.tiducto.spider.contract.realtime.DelayDto
 import eu.tiducto.spider.contract.realtime.DelaysResponseDto
+import eu.tiducto.spider.contract.realtime.LevelDelayDto
 import eu.tiducto.spider.contract.realtime.StopTimeUpdateDto
 import eu.tiducto.spider.contract.realtime.TripModificationDto
 import eu.tiducto.spider.contract.realtime.TripProgressDto
@@ -263,7 +264,16 @@ private fun StopTimeUpdateDto.toDomain(): StopTimeUpdate = StopTimeUpdate(
     arrivalDelay = arrivalDelay,
     departureDelay = departureDelay,
     scheduleRelationship = scheduleRelationship,
+    levelDelays = levelDelays.toStopLevelDelays(),
 )
+
+private fun List<LevelDelayDto>?.toStopLevelDelays(): StopLevelDelays? {
+    if (isNullOrEmpty()) return null
+    fun level(name: String): StopLevelDelay =
+        firstOrNull { it.reliability == name }?.let { StopLevelDelay(it.arrivalDelay, it.departureDelay) }
+            ?: StopLevelDelay(null, null)
+    return StopLevelDelays(standard = level("STANDARD"), safe = level("SAFE"), verySafe = level("VERY_SAFE"))
+}
 
 private fun AlertDto.toDomain(): ServiceAlert = ServiceAlert(
     id = id,
