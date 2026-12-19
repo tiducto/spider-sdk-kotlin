@@ -28,7 +28,7 @@ internal data class Leg(
     val route: Route?,
     /** Null on a walk leg and when the feed has none. */
     val headsign: String?,
-    /** Metres. */
+    /** Metres. On a leg with `interlineWithPreviousLeg`, it includes the path the vehicle drives from where the previous leg's `legGeometry` ended to this leg's first stop. */
     val distance: Double,
     /** Seconds. */
     val duration: Long,
@@ -40,6 +40,7 @@ internal data class Leg(
     val dropoffType: PickupDropoffType,
     /** True on a transit leg ridden in the same vehicle as the previous leg: the vehicle carries on as another trip, often under another line number, and the rider stays on board. That change is not counted in `numberOfTransfers`. False on every other leg. */
     val interlineWithPreviousLeg: Boolean,
+    /** The leg's path. On a leg with `interlineWithPreviousLeg`, it starts where the previous leg's `legGeometry` ended: where the vehicle drives from the previous trip's last stop to this trip's first (`trip`'s `continuesAs.handOffGeometry`), that path comes first, and `distance` includes it. */
     val legGeometry: Geometry,
     /** The vehicle running the leg's trip run, as the realtime trip update names it. A Spider extension: OTP 2.10 has no vehicle on a leg. Null on a walk leg and until a vehicle is matched to the run. */
     val vehicle: TripVehicle?

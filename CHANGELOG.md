@@ -6,6 +6,27 @@ the `major.minor` mirror the contract version and the trailing number is the SDK
 
 ## [Unreleased]
 
+## [1.18.0] - Unreleased
+
+Targets Spider API contract 1.18. Additive only.
+
+### Added
+
+- `TripDetails.continuesAs` and `TripDetails.continuesFrom: TripContinuation?` on `trip`: the trip the same vehicle
+  runs right after or right before the answered one, on which a rider stays on board (the trip a leg with
+  `interlineWithPreviousLeg` rides). Null at a block's end, when the trips don't meet, for a frequency-based trip,
+  when either trip is canceled, and on a date the trip doesn't run.
+- `TripContinuation(gtfsId, serviceDate, routeGtfsId, routeShortName, routeLongName, mode, routeColor,
+  routeTextColor, headsign, handOffGeometry)`: `trip` answers it with its `gtfsId` and `serviceDate`, which can be
+  the next day after midnight. `handOffGeometry` is the path the vehicle drives between the two trips, decoded;
+  empty when the lines meet at one place or the path isn't known.
+
+### Changed
+
+- `TripDetails.geometry` never includes the path to or from another trip. On a leg with `interlineWithPreviousLeg`,
+  `Leg.geometry` starts where the previous leg ended, with the hand-off path first, and `Leg.distanceMeters`
+  includes it.
+
 ## [1.17.0] - Unreleased
 
 Targets Spider API contract 1.17. Additive only.
