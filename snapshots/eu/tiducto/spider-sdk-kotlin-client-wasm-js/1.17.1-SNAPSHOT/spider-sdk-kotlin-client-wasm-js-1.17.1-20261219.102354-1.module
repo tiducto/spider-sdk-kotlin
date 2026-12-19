@@ -1,0 +1,186 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../spider-sdk-kotlin-client/1.17.1-SNAPSHOT/spider-sdk-kotlin-client-1.17.1-SNAPSHOT.module",
+    "group": "eu.tiducto",
+    "module": "spider-sdk-kotlin-client",
+    "version": "1.17.1-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "wasmJsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client-wasm-js-1.17.1-SNAPSHOT.klib",
+          "url": "spider-sdk-kotlin-client-wasm-js-1.17.1-SNAPSHOT.klib",
+          "size": 688086,
+          "sha512": "7de436073322ebbf85debfefc893a8065ae224bb3f0c268e1d6aea9f2eaa85289467b9939c2ca30b59116e3c1b5b73c0f5e5a2e32c57c613745d3949dff0c618",
+          "sha256": "cc5cff47540a37099603f03dafb554708d610e6e615d77312d5ced5c79ee7157",
+          "sha1": "9c758c237601a5c586b6e9b91335c74a3119ba2d",
+          "md5": "e738baf5412417ecd5fbf89cdfdf1a2a"
+        }
+      ]
+    },
+    {
+      "name": "wasmJsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-js",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-content-negotiation",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-logging",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization-kotlinx-json",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client-wasm-js-1.17.1-SNAPSHOT.klib",
+          "url": "spider-sdk-kotlin-client-wasm-js-1.17.1-SNAPSHOT.klib",
+          "size": 688086,
+          "sha512": "7de436073322ebbf85debfefc893a8065ae224bb3f0c268e1d6aea9f2eaa85289467b9939c2ca30b59116e3c1b5b73c0f5e5a2e32c57c613745d3949dff0c618",
+          "sha256": "cc5cff47540a37099603f03dafb554708d610e6e615d77312d5ced5c79ee7157",
+          "sha1": "9c758c237601a5c586b6e9b91335c74a3119ba2d",
+          "md5": "e738baf5412417ecd5fbf89cdfdf1a2a"
+        }
+      ]
+    },
+    {
+      "name": "wasmJsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "files": [
+        {
+          "name": "client-wasm-js-1.17.1-SNAPSHOT-sources.jar",
+          "url": "spider-sdk-kotlin-client-wasm-js-1.17.1-SNAPSHOT-sources.jar",
+          "size": 104355,
+          "sha512": "ae468d35fff959851f93b91fe1499168898a19f8dbfd7da0d79cbf93a06d25cfebadaf66880dc86271317f98b51af094c18ebee15114667fe060611ff6cfb6d4",
+          "sha256": "5fb39f798109163ec9ea8fa3ae8b75b084c48b09a5df3c25880b5d3ffecd4836",
+          "sha1": "7c440b204b6958c4548af0ad8a19741f35bbae02",
+          "md5": "c393cfc350206f603dea01e11fd5831a"
+        }
+      ]
+    }
+  ]
+}

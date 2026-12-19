@@ -1,0 +1,186 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../spider-sdk-kotlin-client/1.16.0/spider-sdk-kotlin-client-1.16.0.module",
+    "group": "eu.tiducto",
+    "module": "spider-sdk-kotlin-client",
+    "version": "1.16.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client.aar",
+          "url": "spider-sdk-kotlin-client-android-1.16.0.aar",
+          "size": 988462,
+          "sha512": "80ab18d6db1a12b616b8cc54d98bd5332103ab0e18bb54a23710b1fc98dfaf148a1fcbd604fd5e7a8c3e1b3a57f801b1b3fb29fe6dd3be150b73454e7e55d63d",
+          "sha256": "b8b41bbb0d9b1a5556dc7e309bc0051f4c5b955b435eceb27c676ebf712018c6",
+          "sha1": "9dad623fdc7db77c924fd14c07c786728f513110",
+          "md5": "eb5b44d6e265d80528b4192ad041a74e"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-okhttp",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-content-negotiation",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-logging",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization-kotlinx-json",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client.aar",
+          "url": "spider-sdk-kotlin-client-android-1.16.0.aar",
+          "size": 988462,
+          "sha512": "80ab18d6db1a12b616b8cc54d98bd5332103ab0e18bb54a23710b1fc98dfaf148a1fcbd604fd5e7a8c3e1b3a57f801b1b3fb29fe6dd3be150b73454e7e55d63d",
+          "sha256": "b8b41bbb0d9b1a5556dc7e309bc0051f4c5b955b435eceb27c676ebf712018c6",
+          "sha1": "9dad623fdc7db77c924fd14c07c786728f513110",
+          "md5": "eb5b44d6e265d80528b4192ad041a74e"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "client-android-1.16.0-sources.jar",
+          "url": "spider-sdk-kotlin-client-android-1.16.0-sources.jar",
+          "size": 103943,
+          "sha512": "d2b2faaa596625ee9a4da2456a43d27919b9d2fb5a905c119290216a8666e310933ea66df7878ceb4aa566c9f96b17790d5e7bb3b24cee00e417636cc8448d9f",
+          "sha256": "fa8d5b1d767fa8bf214129069efa0a7caf3c756412c6ed462961159795fbb159",
+          "sha1": "ab1f2208e02f6ab460139db1b2fefd62db3149b9",
+          "md5": "380d0af67ba0aeb8c3a4135061dc5aa0"
+        }
+      ]
+    }
+  ]
+}
