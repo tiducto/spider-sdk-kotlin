@@ -38,6 +38,7 @@ import eu.tiducto.spider.contract.routing.TransitMode as WireTransitMode
 import eu.tiducto.spider.contract.routing.TransitModeCostInput
 import eu.tiducto.spider.contract.routing.TransitModePreferenceCostInput
 import eu.tiducto.spider.contract.routing.TransitPreferencesInput
+import eu.tiducto.spider.contract.routing.TripContinuation as WireTripContinuation
 import eu.tiducto.spider.contract.routing.TripRequest
 import eu.tiducto.spider.contract.routing.TripResponse
 import eu.tiducto.spider.contract.routing.TripVehicle as WireTripVehicle
@@ -283,6 +284,8 @@ internal class RoutingClient(
             routeTextColor = trip.route.textColor,
             wheelchairAccessible = wheelchairFromWire(trip.wheelchairAccessible.value),
             vehicle = trip.vehicle?.toDomain(),
+            continuesAs = trip.continuesAs?.toDomain(),
+            continuesFrom = trip.continuesFrom?.toDomain(),
         )
     }
 
@@ -489,6 +492,19 @@ private fun WireTripVehicle.toDomain(): TripVehicle = TripVehicle(
     airConditioning = airConditioning,
     wifi = wifi,
     cardPayment = cardPayment,
+)
+
+private fun WireTripContinuation.toDomain(): TripContinuation = TripContinuation(
+    gtfsId = trip.gtfsId,
+    serviceDate = serviceDate,
+    routeGtfsId = route.gtfsId,
+    routeShortName = route.shortName,
+    routeLongName = route.longName,
+    mode = modeFromWire(route.mode.value),
+    routeColor = route.color,
+    routeTextColor = route.textColor,
+    headsign = tripHeadsign,
+    handOffGeometry = handOffGeometry?.points?.let { decodePolyline(it).toImmutableList() } ?: persistentListOf(),
 )
 
 private const val SSE_DEFAULT_EVENT = "message"

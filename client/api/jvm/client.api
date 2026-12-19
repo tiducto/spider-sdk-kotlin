@@ -1410,6 +1410,36 @@ public final class eu/tiducto/spider/client/TransitMode$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class eu/tiducto/spider/client/TripContinuation {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Leu/tiducto/spider/client/TransitMode;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;)Leu/tiducto/spider/client/TripContinuation;
+	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripContinuation;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ILjava/lang/Object;)Leu/tiducto/spider/client/TripContinuation;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGtfsId ()Ljava/lang/String;
+	public final fun getHandOffGeometry ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getHeadsign ()Ljava/lang/String;
+	public final fun getMode ()Leu/tiducto/spider/client/TransitMode;
+	public final fun getRouteColor ()Ljava/lang/String;
+	public final fun getRouteGtfsId ()Ljava/lang/String;
+	public final fun getRouteLongName ()Ljava/lang/String;
+	public final fun getRouteShortName ()Ljava/lang/String;
+	public final fun getRouteTextColor ()Ljava/lang/String;
+	public final fun getServiceDate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class eu/tiducto/spider/client/TripDelay {
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;)V
 	public final fun component1 ()Ljava/lang/String;
@@ -1448,8 +1478,8 @@ public final class eu/tiducto/spider/client/TripDelays {
 }
 
 public final class eu/tiducto/spider/client/TripDetails {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;Leu/tiducto/spider/client/TripContinuation;Leu/tiducto/spider/client/TripContinuation;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;Leu/tiducto/spider/client/TripContinuation;Leu/tiducto/spider/client/TripContinuation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component10 ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun component11 ()Ljava/lang/String;
@@ -1457,6 +1487,8 @@ public final class eu/tiducto/spider/client/TripDetails {
 	public final fun component13 ()Ljava/lang/String;
 	public final fun component14 ()Leu/tiducto/spider/client/WheelchairBoarding;
 	public final fun component15 ()Leu/tiducto/spider/client/TripVehicle;
+	public final fun component16 ()Leu/tiducto/spider/client/TripContinuation;
+	public final fun component17 ()Leu/tiducto/spider/client/TripContinuation;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -1465,10 +1497,12 @@ public final class eu/tiducto/spider/client/TripDetails {
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Leu/tiducto/spider/client/BikesAllowed;
 	public final fun component9 ()Lkotlinx/collections/immutable/ImmutableList;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;)Leu/tiducto/spider/client/TripDetails;
-	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripDetails;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;ILjava/lang/Object;)Leu/tiducto/spider/client/TripDetails;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;Leu/tiducto/spider/client/TripContinuation;Leu/tiducto/spider/client/TripContinuation;)Leu/tiducto/spider/client/TripDetails;
+	public static synthetic fun copy$default (Leu/tiducto/spider/client/TripDetails;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/TransitMode;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/BikesAllowed;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Leu/tiducto/spider/client/WheelchairBoarding;Leu/tiducto/spider/client/TripVehicle;Leu/tiducto/spider/client/TripContinuation;Leu/tiducto/spider/client/TripContinuation;ILjava/lang/Object;)Leu/tiducto/spider/client/TripDetails;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBikesAllowed ()Leu/tiducto/spider/client/BikesAllowed;
+	public final fun getContinuesAs ()Leu/tiducto/spider/client/TripContinuation;
+	public final fun getContinuesFrom ()Leu/tiducto/spider/client/TripContinuation;
 	public final fun getDirectionId ()Ljava/lang/String;
 	public final fun getGeometry ()Lkotlinx/collections/immutable/ImmutableList;
 	public final fun getGtfsId ()Ljava/lang/String;

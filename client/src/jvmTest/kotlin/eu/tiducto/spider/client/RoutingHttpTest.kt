@@ -13,6 +13,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -150,6 +151,59 @@ class RoutingHttpTest {
         assertEquals(listOf(expected, null), departures.map { it.vehicle })
         assertEquals(noInformation, trip.vehicle)
         assertEquals(WheelchairBoarding.NOT_POSSIBLE, trip.wheelchairAccessible)
+    }
+
+    @Test
+    fun `trip maps the trips the vehicle continues as and from with their hand-off paths`() = runBlocking<Unit> {
+        gateway.replies = mapOf(
+            "/routing/v1/trip" to json(
+                """{"trip":{"gtfsId":"1:T44","wheelchairAccessible":"POSSIBLE","bikesAllowed":"NO_INFORMATION",
+                   "route":{"gtfsId":"1:L44","mode":"BUS"},"stoptimesForDate":[],"vehicle":null,
+                   "continuesAs":{"trip":{"gtfsId":"1:T45","bikesAllowed":"NO_INFORMATION"},"serviceDate":"2026-09-29",
+                     "route":{"gtfsId":"1:L4","shortName":"4","longName":null,"mode":"TRAM","color":"FF0000","textColor":null},
+                     "tripHeadsign":"Bystrc","handOffGeometry":{"points":"o~ry|A_ott^o}@_|B"}},
+                   "continuesFrom":{"trip":{"gtfsId":"1:T43","bikesAllowed":"NO_INFORMATION"},"serviceDate":"2026-09-28",
+                     "route":{"gtfsId":"1:L44","shortName":"44","longName":null,"mode":"BUS","color":null,"textColor":null},
+                     "tripHeadsign":null,"handOffGeometry":null}}}""",
+            ),
+        )
+
+        val trip = assertIs<SpiderResult.Success<TripDetails>>(routing.trip("1:T44", "2026-09-28")).data
+
+        assertEquals(
+            TripContinuation(
+                gtfsId = "1:T45",
+                serviceDate = "2026-09-29",
+                routeGtfsId = "1:L4",
+                routeShortName = "4",
+                routeLongName = null,
+                mode = TransitMode.TRAM,
+                routeColor = "FF0000",
+                routeTextColor = null,
+                headsign = "Bystrc",
+                handOffGeometry = persistentListOf(LatLon(49.195, 16.608), LatLon(49.196, 16.61)),
+            ),
+            trip.continuesAs,
+        )
+        assertEquals(
+            TripContinuation("1:T43", "2026-09-28", "1:L44", "44", null, TransitMode.BUS, null, null, null),
+            trip.continuesFrom,
+        )
+    }
+
+    @Test
+    fun `trip without continuations maps them to null`() = runBlocking<Unit> {
+        gateway.replies = mapOf(
+            "/routing/v1/trip" to json(
+                """{"trip":{"gtfsId":"1:T44","wheelchairAccessible":"POSSIBLE","bikesAllowed":"NO_INFORMATION",
+                   "route":{"gtfsId":"1:L44","mode":"BUS"},"stoptimesForDate":[],"continuesAs":null}}""",
+            ),
+        )
+
+        val trip = assertIs<SpiderResult.Success<TripDetails>>(routing.trip("1:T44", "2026-09-28")).data
+
+        assertEquals(null, trip.continuesAs)
+        assertEquals(null, trip.continuesFrom)
     }
 
     @Test

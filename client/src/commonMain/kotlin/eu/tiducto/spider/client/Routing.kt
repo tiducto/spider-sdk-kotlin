@@ -526,6 +526,10 @@ data class Itinerary(
  * [vehicle] is the vehicle running the leg's trip run, as the realtime trip update names it; null on a walk and
  * until a vehicle is matched to the run.
  *
+ * [geometry] is the leg's path. On a leg with [interlineWithPreviousLeg] it starts where the previous leg's ended:
+ * the path the vehicle drives from the previous trip's last stop to this trip's first
+ * ([TripContinuation.handOffGeometry]) comes first, and [distanceMeters] includes it.
+ *
  * [fromParentStation] and [toParentStation] are the stations the boarding and alighting stops belong to; null for a
  * stop without one and where the leg ends at no stop, such as a coordinate.
  */
@@ -684,8 +688,24 @@ data class Departure(
  * One trip on [serviceDate] ("YYYY-MM-DD"), the requested GTFS service date its times are anchored to.
  * [routeColor] and [routeTextColor] are raw GTFS hex without `#` (e.g. `FF0000`), as the feed gives them.
  *
+ * [geometry] is the trip's path, from its first stop to its last; empty when the feed has no shapes. It never
+ * includes the path the vehicle drives to or from another trip ([TripContinuation.handOffGeometry]).
+ *
  * [vehicle] is the vehicle running the trip run, as the realtime trip update names it; null until a vehicle is
  * matched to the run.
+ *
+ * [continuesAs] is the trip the same vehicle runs next, on which a rider stays on board: a plan that rides this trip
+ * to its last stop and on carries on with it in a [Leg] with [Leg.interlineWithPreviousLeg]. It is the next trip of
+ * this trip's block (`block_id`) on the same service day that starts at this trip's last stop or at one close by, no
+ * earlier than this trip arrives there, or the trip `transfers.txt` names as a stay-seated transfer
+ * (`transfer_type` 4); `transfer_type` 5 rules one out. Null for the last trip of a block, when the next trip starts
+ * elsewhere or too early, for a frequency-based trip, when this trip or the next is canceled, and on a date this trip
+ * does not run.
+ *
+ * [continuesFrom] is the trip the same vehicle runs right before this one, on which a rider stays on board into this
+ * trip: the trip whose [continuesAs] is this one. Null for the first trip of a block, when this trip starts elsewhere
+ * than where the previous one ends or before it arrives there, for a frequency-based trip, when this trip or the
+ * previous one is canceled, and on a date this trip does not run.
  */
 data class TripDetails(
     val gtfsId: String,
@@ -703,6 +723,34 @@ data class TripDetails(
     val routeTextColor: String? = null,
     val wheelchairAccessible: WheelchairBoarding? = null,
     val vehicle: TripVehicle? = null,
+    val continuesAs: TripContinuation? = null,
+    val continuesFrom: TripContinuation? = null,
+)
+
+/**
+ * A trip the same vehicle runs right after ([TripDetails.continuesAs]) or right before ([TripDetails.continuesFrom])
+ * a [TripDetails] trip, on which a rider stays on board. [SpiderRouting.trip] answers its stops and times when called
+ * with [gtfsId] and [serviceDate] ("YYYY-MM-DD"); a vehicle's day can run past midnight, so [serviceDate] can differ
+ * from the answered trip's. [routeColor] and [routeTextColor] are raw GTFS hex without `#`; the display fields are
+ * null when the feed doesn't provide them.
+ *
+ * [handOffGeometry] is the path the vehicle drives between the two trips, from the earlier trip's last stop to the
+ * later trip's first: the same path seen from either trip. Neither [TripDetails.geometry] includes it, so no
+ * [TripStop.geometryIndex] moves: a rider who gets off at the last stop, or on at the first, never rides it. A plan's
+ * [Leg] with [Leg.interlineWithPreviousLeg] starts with it. Empty when the two lines meet at one place, and when the
+ * path isn't known.
+ */
+data class TripContinuation(
+    val gtfsId: String,
+    val serviceDate: String,
+    val routeGtfsId: String,
+    val routeShortName: String?,
+    val routeLongName: String?,
+    val mode: TransitMode,
+    val routeColor: String?,
+    val routeTextColor: String?,
+    val headsign: String?,
+    val handOffGeometry: ImmutableList<LatLon> = persistentListOf(),
 )
 
 /**
