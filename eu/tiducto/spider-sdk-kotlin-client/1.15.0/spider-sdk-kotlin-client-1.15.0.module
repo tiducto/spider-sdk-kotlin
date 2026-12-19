@@ -1,0 +1,482 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "eu.tiducto",
+    "module": "spider-sdk-kotlin-client",
+    "version": "1.15.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-content-negotiation",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-logging",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization-kotlinx-json",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client-metadata-1.15.0.jar",
+          "url": "spider-sdk-kotlin-client-1.15.0.jar",
+          "size": 116778,
+          "sha512": "8dc6697e450b0fbac94f8e9f7cb95a3cc5e7ee273fe58f4b0cbfed5950ab7e2719c87a6691617fa3da5cf2d1082807b8709295d827fa732119df758e49d55d50",
+          "sha256": "bfffe251f830033e1f4bb9f3ce21942950c8c30190d8c07f67a5dc38f5aa72f0",
+          "sha1": "0f42e6e7a6a5dd13c75b2c9d5449e593b18b793c",
+          "md5": "54e5034b36d815f0acef0e716f616647"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "client-kotlin-1.15.0-sources.jar",
+          "url": "spider-sdk-kotlin-client-1.15.0-sources.jar",
+          "size": 103713,
+          "sha512": "eb3ea5492d94a8883941f53a67bb581a17c18df6fbccee783b899bccc18dda5fe3e3e254f606566d2e165d0b8c3ee66b7017e8600e50ccffebb84a22d264668c",
+          "sha256": "37fe75a9d13c6ce6e598d01d9f488daccb9ca565422c980e9f59b022700cc5f2",
+          "sha1": "64cac20a4b1e445aa3893d5d13e62964879c46f9",
+          "md5": "b4ce8d56f15b0c15bd75b74a5f4dbd0f"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-android/1.15.0/spider-sdk-kotlin-client-android-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-android",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-android/1.15.0/spider-sdk-kotlin-client-android-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-android",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-android/1.15.0/spider-sdk-kotlin-client-android-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-android",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iosarm64/1.15.0/spider-sdk-kotlin-client-iosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iosarm64/1.15.0/spider-sdk-kotlin-client-iosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iosarm64/1.15.0/spider-sdk-kotlin-client-iosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iossimulatorarm64/1.15.0/spider-sdk-kotlin-client-iossimulatorarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iossimulatorarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iossimulatorarm64/1.15.0/spider-sdk-kotlin-client-iossimulatorarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iossimulatorarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-iossimulatorarm64/1.15.0/spider-sdk-kotlin-client-iossimulatorarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-iossimulatorarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-js/1.15.0/spider-sdk-kotlin-client-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-js",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-js/1.15.0/spider-sdk-kotlin-client-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-js",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-js/1.15.0/spider-sdk-kotlin-client-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-js",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-jvm/1.15.0/spider-sdk-kotlin-client-jvm-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-jvm",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-jvm/1.15.0/spider-sdk-kotlin-client-jvm-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-jvm",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-jvm/1.15.0/spider-sdk-kotlin-client-jvm-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-jvm",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "macosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-macosarm64/1.15.0/spider-sdk-kotlin-client-macosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-macosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "macosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-macosarm64/1.15.0/spider-sdk-kotlin-client-macosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-macosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "macosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "macos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-macosarm64/1.15.0/spider-sdk-kotlin-client-macosarm64-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-macosarm64",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "wasmJsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-wasm-js/1.15.0/spider-sdk-kotlin-client-wasm-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-wasm-js",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "wasmJsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-wasm-js/1.15.0/spider-sdk-kotlin-client-wasm-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-wasm-js",
+        "version": "1.15.0"
+      }
+    },
+    {
+      "name": "wasmJsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../spider-sdk-kotlin-client-wasm-js/1.15.0/spider-sdk-kotlin-client-wasm-js-1.15.0.module",
+        "group": "eu.tiducto",
+        "module": "spider-sdk-kotlin-client-wasm-js",
+        "version": "1.15.0"
+      }
+    }
+  ]
+}

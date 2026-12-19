@@ -1,0 +1,200 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../spider-sdk-kotlin-client/1.15.1-SNAPSHOT/spider-sdk-kotlin-client-1.15.1-SNAPSHOT.module",
+    "group": "eu.tiducto",
+    "module": "spider-sdk-kotlin-client",
+    "version": "1.15.1-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client-js-1.15.1-SNAPSHOT.klib",
+          "url": "spider-sdk-kotlin-client-js-1.15.1-SNAPSHOT.klib",
+          "size": 686365,
+          "sha512": "f2d60c2f978e2c11cda4e0fced3871f594a999067e76cfb8d4ff60ad0a373c2cd90409417f26cf851b7baaa38d84dc40f309bd9ce1b40d26f20b51a0852b1b67",
+          "sha256": "a531850ec95bfc64a9a8dbe4d66111384cbe005c5b80dad86f54947e7330878c",
+          "sha1": "8587e1f600272b740089b161b4919378bd03080a",
+          "md5": "2ef6a8fc737f5553b00fbcaa4d9012dd"
+        }
+      ]
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-dom-api-compat",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-collections-immutable",
+          "version": {
+            "requires": "0.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-js",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-content-negotiation",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-logging",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization-kotlinx-json",
+          "version": {
+            "requires": "3.5.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.1.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "client-js-1.15.1-SNAPSHOT.klib",
+          "url": "spider-sdk-kotlin-client-js-1.15.1-SNAPSHOT.klib",
+          "size": 686365,
+          "sha512": "f2d60c2f978e2c11cda4e0fced3871f594a999067e76cfb8d4ff60ad0a373c2cd90409417f26cf851b7baaa38d84dc40f309bd9ce1b40d26f20b51a0852b1b67",
+          "sha256": "a531850ec95bfc64a9a8dbe4d66111384cbe005c5b80dad86f54947e7330878c",
+          "sha1": "8587e1f600272b740089b161b4919378bd03080a",
+          "md5": "2ef6a8fc737f5553b00fbcaa4d9012dd"
+        }
+      ]
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "files": [
+        {
+          "name": "client-js-1.15.1-SNAPSHOT-sources.jar",
+          "url": "spider-sdk-kotlin-client-js-1.15.1-SNAPSHOT-sources.jar",
+          "size": 103722,
+          "sha512": "493f6e51389a57a4b2625d070bf41e8a5b559637ae9616f86de65f39cd5452ccbffd30b58260a8f4655d7cf680ab3578db36453b63a7a40c09cfe4d9dd6d0a9e",
+          "sha256": "54200afacf854b3e39d6462a7a1fe2397071453dad170bcf0c389cce3d1127d0",
+          "sha1": "19ff8e850aae7b7cd46993779115b3a69ca9270c",
+          "md5": "f21093126de1102c40309dc3c9bfffb1"
+        }
+      ]
+    }
+  ]
+}
