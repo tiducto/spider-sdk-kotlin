@@ -11,6 +11,7 @@ import eu.tiducto.spider.contract.realtime.AlertsResponseDto
 import eu.tiducto.spider.contract.realtime.DelayDto
 import eu.tiducto.spider.contract.realtime.DelaysResponseDto
 import eu.tiducto.spider.contract.realtime.InformedEntityDto
+import eu.tiducto.spider.contract.realtime.LevelDelayDto
 import eu.tiducto.spider.contract.realtime.ReplacementStopDto
 import eu.tiducto.spider.contract.realtime.StopSelectorDto
 import eu.tiducto.spider.contract.realtime.StopTimeUpdateDto
@@ -100,6 +101,7 @@ class OpenApiPinTest {
             "DelaysResponse" to DelaysResponseDto.serializer().descriptor,
             "Delay" to DelayDto.serializer().descriptor,
             "StopTimeUpdate" to StopTimeUpdateDto.serializer().descriptor,
+            "LevelDelay" to LevelDelayDto.serializer().descriptor,
             "AlertsResponse" to AlertsResponseDto.serializer().descriptor,
             "Alert" to AlertDto.serializer().descriptor,
             "ActivePeriod" to ActivePeriodDto.serializer().descriptor,

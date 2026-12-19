@@ -224,6 +224,27 @@ data class StopTimeUpdate(
     val arrivalDelay: Int?,
     val departureDelay: Int?,
     val scheduleRelationship: String?,
+    val levelDelays: StopLevelDelays? = null,
+)
+
+/**
+ * The stop's arrival and departure at each reliability level, as seconds from the schedule. They keep a routing
+ * response's level times (`levelArrival` / `levelDeparture`, `Leg.startLevel` / `Leg.endLevel`) current. Present
+ * on the stops ahead of a run Spider predicts from its vehicle's positions; null on the others.
+ */
+data class StopLevelDelays(
+    val standard: StopLevelDelay,
+    val safe: StopLevelDelay,
+    val verySafe: StopLevelDelay,
+)
+
+/**
+ * One level of [StopLevelDelays]: seconds from the scheduled arrival and departure, positive when late; null where
+ * that side has no level prediction.
+ */
+data class StopLevelDelay(
+    val arrivalDelay: Int?,
+    val departureDelay: Int?,
 )
 
 /**

@@ -6,6 +6,19 @@ the `major.minor` mirror the contract version and the trailing number is the SDK
 
 ## [Unreleased]
 
+## [1.17.0] - Unreleased
+
+Targets Spider API contract 1.17. Additive only.
+
+### Added
+
+- `StopTimeUpdate.levelDelays: StopLevelDelays?` on `tripUpdates` and `delays`: the stop's arrival and departure at
+  each reliability level (`standard`, `safe`, `verySafe`), as seconds from the schedule. They keep a routing
+  response's `levelArrival` / `levelDeparture` and `Leg.startLevel` / `Leg.endLevel` current. Present on the stops
+  ahead of a run Spider predicts from its vehicle's positions; null on the others.
+- `StopLevelDelays` and `StopLevelDelay(arrivalDelay: Int?, departureDelay: Int?)`: a side without a level
+  prediction is null.
+
 ## [1.16.0] - Unreleased
 
 Targets Spider API contract 1.16. Additive only.

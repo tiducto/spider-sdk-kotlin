@@ -158,6 +158,14 @@ internal data class StopTimeUpdateDto(
     val arrivalDelay: Int? = null,
     val departureDelay: Int? = null,
     val scheduleRelationship: String? = null,
+    val levelDelays: List<LevelDelayDto>? = null,
+)
+
+@Serializable
+internal data class LevelDelayDto(
+    val reliability: String,
+    val arrivalDelay: Int? = null,
+    val departureDelay: Int? = null,
 )
 
 @Serializable
